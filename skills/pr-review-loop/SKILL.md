@@ -145,10 +145,12 @@ Repeat these steps until a stop condition in section 7 is met.
    - Fix the Critical and Important findings you propose to fix, without
      waiting: correctness findings first, then structural findings. See
      section 6.
-   - Then send the author one message for the round. It lists every proposed
-     decline and deferral, every Minor finding you propose to fix, and every
-     "Declined to judge" ruling. The author approves each one or changes it
-     to a fix.
+   - Then send the author one message for the round. It lists the Critical
+     and Important fixes you made, one line each with the finding ID and fix
+     commit, so the author sees them before the push. Then it lists every
+     proposed decline and deferral, every Minor finding you propose to fix,
+     and every "Declined to judge" ruling. The author approves each one or
+     changes it to a fix.
    - Fix what the author changed to a fix, then the Minor findings the author
      approved.
 7. **Validate** on the new head (section 8). Skip this when the round made
@@ -227,6 +229,9 @@ Then write the evidence (section 9) and ask about follow-up issues
      Never name a commit that was not pushed.
    - Compare it with `headRefOid` from a fresh `gh pr view` and name the PR
      head in the note when it differs.
+   - **Last reviewed commit:** the commit the final round's fresh reviewer
+     saw. When the evidence head differs, the fixes between them were not
+     reviewed by a fresh reviewer.
    - **Result:** this run's outcome and number of rounds, and the counts of
      fixed, declined, and deferred findings across all runs.
    - **For you to check:** the last round's callouts, merged with earlier
@@ -265,17 +270,21 @@ report. A human reviewer opens it from the rounds table when they want the
 detail.
 
 1. Look for report comments that already exist, so a second write of the
-   evidence does not post them twice:
-   `gh api repos/{owner}/{repo}/issues/<number>/comments --paginate --jq '.[] | select(.body | startswith("<!-- pr-review-loop:report ")) | [.html_url, (.body | split("\n")[0])] | @tsv'`.
+   evidence does not post them twice. The marker can be on any line, because
+   a project rule may put an attribution line first:
+   `gh api repos/{owner}/{repo}/issues/<number>/comments --paginate --jq '.[] | (.body | split("\n") | map(select(startswith("<!-- pr-review-loop:report "))) | first) as $m | select($m) | [.html_url, $m] | @tsv'`.
 2. For each round of this run that has a usable report and no comment yet:
    - In the report, replace every `<!--` with `&lt;!--` and every
      `</details>` with `&lt;/details>`, so a report that quotes the markers
      cannot break the comment.
    - Write the comment to a temporary file in this form, then run
      `gh pr comment <number> --body-file <file>`. It prints the comment URL.
+     Put the marker on line 1. If the project's rules ask for an attribution
+     line, put it on line 2.
 
      ```markdown
      <!-- pr-review-loop:report run=<run> round=<round> -->
+     <attribution line, if the project asks for one>
      <details><summary>pr-review-loop: run <run> round <round> full report (<model>, <short reviewed sha>)</summary>
 
      <report>
@@ -284,7 +293,7 @@ detail.
      ```
 
    - If the comment would pass 65,536 characters, split the report at a
-     `###` heading into numbered parts. Post each part with the first line
+     `###` heading into numbered parts. Post each part with the marker
      `<!-- pr-review-loop:report run=<run> round=<round> part=<n> -->`, and
      link part 1 from the rounds table.
 3. Earlier versions of this skill kept full reports in the PR body, in

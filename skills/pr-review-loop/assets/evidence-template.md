@@ -14,6 +14,9 @@ Values:
 
 - `{{HEAD_NOTE}}`: `the PR head when this was written`, or
   `the PR head was <sha> when this was written` when they differ.
+- `{{REVIEW_NOTE}}`: `A fresh reviewer saw this commit.`, or
+  `A fresh reviewer last saw <last reviewed sha>; later fixes are listed below.`
+  when the final round made fixes.
 - `{{OUTCOME}}`: `Clean`, `Cap reached`, or `Incomplete: <reason>`.
 - `{{ROUNDS_WORD}}`: `round` or `rounds`.
 - `{{UNREVIEWED}}`: a check item for fixes made in the final round of the
@@ -47,7 +50,7 @@ out the heading with the part. Never write a table row or line of `(none)`.
 
 **Result:** Run {{RUN}}: {{OUTCOME}} after {{RUN_ROUNDS}} {{ROUNDS_WORD}}. {{TOTAL}} findings across all runs: {{FIXED}} fixed, {{DECLINED}} declined, {{DEFERRED}} deferred.
 
-**Reviewed at** `{{EVIDENCE_HEAD}}`, {{HEAD_NOTE}}. Later pushes are not reviewed.
+**Evidence head** `{{EVIDENCE_HEAD}}`, {{HEAD_NOTE}}. {{REVIEW_NOTE}} Later pushes are not reviewed.
 
 **For you to check**
 - {{CALLOUT}}
