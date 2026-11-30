@@ -76,3 +76,32 @@ test("requires an exact pipe-space prefix and preserves remaining spaces", () =>
 test("skips empty fenced and pipe items", () => {
 	assert.deepEqual(extractCopyItems("```\n\n```\n| "), []);
 });
+
+test("extracts fences of any length and closes only on a matching fence", () => {
+	const text = [
+		"Prompt:",
+		"````text",
+		"Use `main` here.",
+		"```ts",
+		"inner();",
+		"```",
+		"````",
+		"~~~",
+		"tilde ``` body",
+		"~~~~",
+		"`after`",
+	].join("\n");
+	assert.deepEqual(extractCopyItems(text).map(({ kind, content, language }) => ({ kind, content, language })), [
+		{ kind: "code", content: "Use `main` here.\n```ts\ninner();\n```", language: "text" },
+		{ kind: "code", content: "tilde ``` body", language: undefined },
+		{ kind: "inline", content: "after", language: undefined },
+	]);
+});
+
+test("extracts a quote block with blank marker lines as one unit", () => {
+	const items = extractCopyItems("> Step one\n>\n> Run `x`\n> \n> Done\n\nAfter");
+	assert.deepEqual(
+		items.filter((item) => item.kind === "quote").map((item) => item.content),
+		["Step one\n\nRun `x`\n\nDone"],
+	);
+});
