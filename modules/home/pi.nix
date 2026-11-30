@@ -98,6 +98,10 @@ let
             force = true;
             source = piResources.claudeBridgeJson;
           };
+          ".pi/agent/keybindings.json" = {
+            force = true;
+            source = piResources.keybindingsJson;
+          };
           ".pi/agent/loadout.json" = {
             force = true;
             source = "${piResources.loadoutFiles}/loadout.json";

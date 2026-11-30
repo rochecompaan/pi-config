@@ -49,6 +49,6 @@
     }
   },
   "theme": "stylix",
-  "tuiMode": "regular",
+  "tuiMode": "fullscreen",
   "outputPad": 0
 }

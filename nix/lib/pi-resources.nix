@@ -84,6 +84,8 @@ let
 
   claudeBridgeJson = "${package}/claude-bridge.json";
 
+  keybindingsJson = "${package}/keybindings.json";
+
   resourcesPackage = pkgs.runCommand "roche-pi-resources" { } ''
     mkdir -p "$out" "$out/profiles"
     ln -s ${package}/AGENTS.md "$out/AGENTS.md"
@@ -93,6 +95,7 @@ let
     ln -s ${package}/loadout-catalog.json "$out/loadout-catalog.json"
     ln -s ${mcpJson} "$out/mcp.json"
     ln -s ${claudeBridgeJson} "$out/claude-bridge.json"
+    ln -s ${keybindingsJson} "$out/keybindings.json"
     ln -s ${extensions} "$out/extensions"
     ln -s ${package}/agents "$out/agents"
     ln -s ${multiModelPlanningTeams} "$out/multi-model-planning-teams"
@@ -105,6 +108,7 @@ in
 {
   inherit
     claudeBridgeJson
+    keybindingsJson
     dashboardConfigJson
     extensions
     loadoutFiles

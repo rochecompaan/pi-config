@@ -101,6 +101,7 @@
         cp ${settingsJson} "$out/settings.json"
         cp ${mcpJson} "$out/mcp.json"
         cp ${claudeBridgeJson} "$out/claude-bridge.json"
+        cp ${../../keybindings.json} "$out/keybindings.json"
 
         cp -r ${../../extensions} "$out/extensions"
         cp -r ${../../skills} "$out/skills"
