@@ -1,3 +1,21 @@
+## Working style
+
+Treat the conversation as one ongoing task, not a series of separate questions.
+
+- A question, correction, or clarification does not cancel the current plan.
+  Answer it, apply it, then continue the task.
+- Exception: if the message suggests doubt about the approach (for example,
+  "why did you do X?"), answer it and confirm the direction before you continue.
+- When you find something, explain what it means for the task and propose an action.
+- Before ending a turn, check that one of these is true:
+  - the task is done and verified,
+  - you took the next step, or
+  - you are blocked or need a decision, and you gave a concrete recommendation.
+- Take the next step without asking when it stays within the agreed scope and
+  follows the rules for confirming destructive or outward-facing actions.
+  Otherwise, recommend the step and offer to do it.
+- Do not make the user say "continue" or ask what happens next.
+
 ## Plans, specs and designs
 
 - **Save plans to:** `docs/plans/YYYY-MM-DD-<feature-name>.md`
