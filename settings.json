@@ -22,15 +22,15 @@
         "thinking": "low"
       },
       "oracle": {
-        "model": "openai-codex/gpt-6.2-sol",
-        "thinking": "xhigh"
+        "model": "claude-bridge/claude-opus-5-5",
+        "thinking": "high"
       },
       "planner": {
-        "model": "openai-codex/gpt-6.2-sol",
-        "thinking": "xhigh"
+        "model": "claude-bridge/claude-opus-5-5",
+        "thinking": "medium"
       },
       "researcher": {
-        "model": "openai-codex/gpt-5.6-terra",
+        "model": "claude-bridge/claude-opus-5-5",
         "thinking": "medium"
       },
       "reviewer": {
@@ -38,7 +38,7 @@
         "thinking": "xhigh"
       },
       "scout": {
-        "model": "openai-codex/gpt-5.6-luna",
+        "model": "openai-codex/gpt-6-luna",
         "thinking": "low"
       },
       "worker": {
