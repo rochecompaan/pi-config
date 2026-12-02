@@ -12,6 +12,7 @@
         "diff-package" = piDeps.diffPackage;
         "pi-auto-reload" = piDeps.piAutoReload;
         "pi-codegraph" = piDeps.piCodegraph;
+        "pi-antigravity-bridge" = piDeps.piAntigravityBridge;
         "pi-claude-bridge" = piDeps.piClaudeBridge;
         "pi-context-paging" = piDeps.piContextPaging;
         "remote-pi-extension" = piDeps.remotePiExtension;

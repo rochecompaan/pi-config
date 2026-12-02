@@ -37,6 +37,16 @@
       "repo": "https://github.com/mattpocock/skills.git",
       "submodules": true
     },
+    "pi-antigravity-bridge": {
+      "channel": "npm-latest",
+      "fetcher": "fetchzip",
+      "hash_field": "hash",
+      "lock": {
+        "kind": "maintained",
+        "path": "nix/packages/pi-antigravity-bridge-package-lock.json"
+      },
+      "package": "@estebanforge/pi-antigravity-bridge"
+    },
     "pi-auto-reload": {
       "channel": "npm-latest",
       "fetcher": "fetchzip",
@@ -290,6 +300,18 @@
       ],
       "sources": [
         "pi-vim"
+      ]
+    },
+    "pi-antigravity-bridge": {
+      "builds": [
+        "pi-antigravity-bridge"
+      ],
+      "paths": [
+        "nix/dependency-pins.json",
+        "nix/packages/pi-antigravity-bridge-package-lock.json"
+      ],
+      "sources": [
+        "pi-antigravity-bridge"
       ]
     },
     "remote-pi-extension": {

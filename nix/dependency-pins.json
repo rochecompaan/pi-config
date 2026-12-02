@@ -25,6 +25,12 @@
     "sha256": "sha256-kM/OK6+kbTHzlN5d6wjL9hM80lolcSCoO8A1oRvEJEU=",
     "url": "https://github.com/mattpocock/skills.git"
   },
+  "pi-antigravity-bridge": {
+    "hash": "sha256-LLeoDLmtkrIv9ugbtwkgPR2JFtRQ5IQWZsFEg+FFq+E=",
+    "npmDepsHash": "sha256-3IPe7dTos2L0ufpRKCEj7Q4YdbIGbvZjmp8PGg/+y4o=",
+    "url": "https://registry.npmjs.org/@estebanforge/pi-antigravity-bridge/-/pi-antigravity-bridge-1.17.2.tgz",
+    "version": "1.17.2"
+  },
   "pi-auto-reload": {
     "hash": "sha256-sYXAv6HRx/yzBWkNvwooTwJJGt+OAwttgztVeJrSJ1o=",
     "url": "https://registry.npmjs.org/pi-auto-reload/-/pi-auto-reload-0.2.2.tgz",

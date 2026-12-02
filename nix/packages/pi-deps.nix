@@ -57,6 +57,33 @@ else
       '';
     };
 
+    piAntigravityBridgePackageLock = ./pi-antigravity-bridge-package-lock.json;
+
+    # Gemini provider that drives the user's own `agy` CLI (ACP engine).
+    # dependency-source: pi-antigravity-bridge
+    piAntigravityBridgeSrc = pkgs.fetchzip {
+      inherit (pins."pi-antigravity-bridge") url hash;
+    };
+
+    piAntigravityBridge = pkgs.buildNpmPackage {
+      pname = "pi-antigravity-bridge";
+      inherit (pins."pi-antigravity-bridge") version;
+      src = piAntigravityBridgeSrc;
+
+      inherit (pins."pi-antigravity-bridge") npmDepsHash;
+
+      dontNpmBuild = true;
+      makeCacheWritable = true;
+      npmInstallFlags = [
+        "--omit=dev"
+        "--omit=peer"
+      ];
+
+      postPatch = ''
+        cp ${piAntigravityBridgePackageLock} package-lock.json
+      '';
+    };
+
     # Preserve the upstream lock's versions and restore missing registry hashes.
     # The updater regenerates this lock from each selected source revision.
     piClaudeBridgePackageLock = ./pi-claude-bridge-package-lock.json;
@@ -328,6 +355,7 @@ else
       mattPocockSkillsSrc
       piAutoReload
       piCodegraph
+      piAntigravityBridge
       piClaudeBridge
       piContextPaging
       piVoice
@@ -347,6 +375,7 @@ else
       "${piAutoReload}"
       "${contextMode}/lib/node_modules/context-mode"
       "${piClaudeBridge}/lib/node_modules/pi-claude-bridge"
+      "${piAntigravityBridge}/lib/node_modules/@estebanforge/pi-antigravity-bridge"
       "${piCodegraph}"
       "${piVoice}/lib/node_modules/@earendil-works/pi-voice"
       "${piLoadout}"
