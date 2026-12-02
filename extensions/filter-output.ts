@@ -39,7 +39,7 @@ export default function (pi: ExtensionAPI) {
     /\.env\.(?!example$)[^/]+$/,
     /\.dev\.vars($|\.[^/]+$)/,
     /secrets?\.(json|ya?ml|toml)$/i,
-    /credentials/i,
+    /(^|[/._-])credentials(\.(json|ya?ml|toml|ini|conf|cfg|txt|xml|plist|properties))?$/i,
   ];
 
   pi.on("tool_result", async (event, ctx) => {
