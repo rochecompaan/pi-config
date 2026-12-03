@@ -28,9 +28,12 @@ version's help before you rely on them.
 - Start the reviewer with the `subagent` tool, agent `reviewer`, with a fresh
   context (not a fork of your session).
 - Pass the model explicitly as `provider/id`. An omitted model inherits your
-  session's model.
-- When both are configured, alternate between an OpenAI model and an
-  Anthropic model.
+  session's model. An explicit model also overrides the project's reviewer
+  setting, so pass only a model that `SKILL.md` section 2 allows. Use the
+  ID exactly as the model registry lists it.
+- Set the subagent's timeout to fit the branch. The default can be too
+  short for a large branch. When the subagent times out, read the report
+  file before you start another reviewer.
 - The `reviewer` agent's tools depend on your configuration. Check its tool
   list before the first round. Save the diff to files only when it has no
   shell. When it has a shell, the read-only rule rests on the prompt alone.

@@ -74,6 +74,19 @@ commands the project marks as needing a person, such as tasks that touch a
 live cluster. If you cannot tell which commands apply, ask the author once,
 and suggest that they record the answer in `AGENTS.md`.
 
+Find the models reviewers may use, in this order:
+
+1. the models the author named when they started the skill;
+2. model rules in `AGENTS.md` and the files it links;
+3. the project's own reviewer agent settings, such as a project subagent
+   override.
+
+A rule that excludes a model or a provider always applies, even when your
+agent's defaults or `references/agent-notes.md` suggest that model. If you
+find no models and no rules, ask the author once before round 1 which
+models reviewers may use, and suggest that they record the answer in
+`AGENTS.md`.
+
 Find the requirements for the reviewer:
 
 - each issue in `closingIssuesReferences`, and issues the PR body links,
@@ -88,13 +101,28 @@ Count the lines of the PR body that consist of exactly
 `<!-- pr-review-loop:start -->` or exactly `<!-- pr-review-loop:end -->`.
 A marker inside other text on a line does not count.
 
-- Neither marker: this is run 1 and round 1. There are no earlier findings.
+- Neither marker: there are no earlier findings in the body.
 - One of each, start before end: read the section. Its tables are in the
-  collapsed review log. The new run number is one
-  more than the highest Run in the rounds table. The next round number is one
-  more than the highest Round. Earlier findings are the rounds table and the
+  collapsed review log. Earlier findings are the rounds table and the
   Fixed, Declined, and Deferred tables.
 - Anything else: stop and ask the author to fix the PR body.
+
+Then list the report comments, as step 1 of "Post the full reports" in
+section 9 does. A report comment can exist for a round that is not in the
+evidence yet, for example when an earlier session stopped before it wrote
+the evidence.
+
+- The new run number is one more than the highest run in the rounds table
+  and the report comment markers, or 1 when there are none.
+- The next round number is one more than the highest round in the same
+  places, or 1 when there are none.
+- If a report comment has no row in the rounds table, tell the author. Read
+  its findings as earlier findings with no ruling, and ask the author to
+  rule on them in the first round message of this run. Never give a new
+  round a number that a report comment already uses.
+- If the evidence outcome is `In progress`, the run that wrote it did not
+  finish. Start a new run, and carry over its open rulings as the point
+  above describes.
 
 The trigger for this run is the author's words if they gave a reason when
 they started the skill. Otherwise use `initial` for run 1 and `new commits`
@@ -119,15 +147,21 @@ Repeat these steps until a stop condition in section 7 is met.
    - `{{REVIEWED_SHA}}`: the reviewed commit;
    - `{{EARLIER_FINDINGS}}`: the rounds and the Fixed, Declined, and Deferred
      tables from earlier rounds of this and earlier runs, or `none`;
-   - `{{VALIDATION_COMMANDS}}`: each command and its result.
+   - `{{VALIDATION_COMMANDS}}`: each command and its result;
+   - `{{REPORT_FILE}}`: the report file from section 5.
 
    Give the reviewer `references/review-criteria.md` with the prompt.
 4. **Check the report.** It must have the sections the prompt asks for, with
    numbered issues and a final "Human Reviewer Callouts (Non-Blocking)"
    section. A severity heading or "Declined to judge" section with nothing
-   in it is left out, so a missing one means none. If the reviewer fails or the report is unusable, start one more
-   fresh reviewer. If that also fails, stop early (section 11).
-   Keep the usable report as written; section 9 posts it as a PR comment.
+   in it is left out, so a missing one means none. If the reviewer fails or
+   times out, read its report file first (section 5). A complete report in
+   that file is usable. If there is no usable report, start one more fresh
+   reviewer. If that also fails, stop early (section 11).
+   Keep the usable report as written, and post it as a PR comment right
+   away, as "Post the full reports" in section 9 describes. Posting it now
+   keeps the report and its round number on the PR even if the run stops
+   before it writes the evidence.
 5. **Propose a ruling** on every finding: fix, decline with a reason, or
    defer. A decline reason cites a specific line, fact, or requirement. Also
    propose a ruling on every "Declined to judge" item: set it aside, or treat
@@ -137,20 +171,30 @@ Repeat these steps until a stop condition in section 7 is met.
    - A finding or "Declined to judge" item that repeats an earlier declined
      or `Not graded` item, and names no code change or new evidence, gets no
      new ID, no table row, and no question to the author. Drop it and tell
-     the author in the round message which earlier IDs came back, in one
-     line.
+     the author in the round message which earlier items came back, by ID
+     and short title, in one line.
    - When it names a code change or new evidence, treat it as new: give it
      an ID, propose a ruling, and name the earlier ID in the finding.
 6. **Fix and ask.**
    - Fix the Critical and Important findings you propose to fix, without
      waiting: correctness findings first, then structural findings. See
      section 6.
-   - Then send the author one message for the round. It lists the Critical
-     and Important fixes you made, one line each with the finding ID and fix
-     commit, so the author sees them before the push. Then it lists every
-     proposed decline and deferral, every Minor finding you propose to fix,
-     and every "Declined to judge" ruling. The author approves each one or
-     changes it to a fix.
+   - Then tell the author about the round, in this order:
+     1. The Critical and Important fixes you made, one line each with the
+        finding ID, the fix commit, and what was wrong in plain words, so
+        the author sees them before the push.
+     2. The earlier items that came back, as step 5 says.
+     3. The items that need a ruling: rulings still open from earlier
+        rounds first, then every proposed decline and deferral, every Minor
+        finding you propose to fix, and every "Declined to judge" ruling.
+        Ask for them as "Ask the author for rulings" below describes.
+   - When the author gives a standing ruling, such as "fix every Minor
+     finding" or "set aside anything the spec excludes", apply it to the
+     items it covers in this and later rounds of the run. List those items
+     as applied, not as questions, so the author can still change one.
+   - When the author changes an item to a fix and the fix is outside the
+     PR's scope, such as a new ADR or a change to another component,
+     recommend a separate PR or issue before you make it in this PR.
    - Fix what the author changed to a fix, then the Minor findings the author
      approved.
 7. **Validate** on the new head (section 8). Skip this when the round made
@@ -159,6 +203,55 @@ Repeat these steps until a stop condition in section 7 is met.
    prints the reviewed commit. If it does not, someone else pushed: stop
    early without pushing. Otherwise run `git push origin HEAD:<headRefName>`.
    Skip the push when the round made no commits.
+9. **Record the round.** Unless the run stops here, write the evidence as
+   section 9 describes, with outcome `In progress`. A later session can then
+   pick up the run from the PR alone.
+
+### Ask the author for rulings
+
+The report and a ruling request have different readers:
+
+- The **report** is the reviewer's record, for the evidence and the human
+  reviewer. It stays as the reviewer wrote it, in its PR comment.
+- A **ruling request** is for the author, in this session. Write it
+  yourself from the report and the code. The author must be able to decide
+  from the request alone, without leaving the session. Never send the
+  author to the report, and never ask for a ruling with only an ID and a
+  short label, such as `R3-5, the node lookup repeated across four tasks:
+  defer it?`.
+
+Let the author choose how to go through the items:
+
+1. The first time a run asks for rulings, list the items by ID and short
+   title, and ask: `Go through them one by one, or all at once?` Skip the
+   question when the author already said which way they want.
+2. Use that choice for the rest of the run. The author can switch at any
+   time.
+3. **One by one:** send one item per message, with its place, such as
+   `Item 2 of 4`. Wait for the ruling before you send the next one. After
+   the last item, list all the rulings in one message before you act on
+   them.
+4. **All at once:** send every item in one message, in the format below,
+   and end with `Reply "approve all", or name the items you want changed.`
+
+Write each item in this format, in plain words, and explain any term the
+author may not know:
+
+```markdown
+**R3-3 (Important, proposed: defer): <short title>**
+- What happens now: <the behavior, with a concrete case: what someone does
+  and what goes wrong>.
+- Why it matters: <who is affected, when, and how likely or how bad it is>.
+- Fix: <what this PR would change, and how large the change is>.
+- Defer / Decline / Set aside: <what happens instead, and for a deferral,
+  whether you propose an issue>.
+- Recommendation: <choice>, because <the line, fact, or requirement>.
+```
+
+The first time you propose setting items aside, say what it means: the
+item goes in the Declined table as `Not graded` with the reason, this PR
+does not change, no issue is filed, and later reviewers do not raise it
+again without new evidence.
 
 ## 5. Choose the reviewer
 
@@ -166,12 +259,19 @@ Repeat these steps until a stop condition in section 7 is met.
   `references/agent-notes.md` says how to start one in specific agents.
 - If no fresh reviewer is available, stop and say so. Do not review the
   branch yourself instead.
-- Use the most capable model available.
-- When more than one model family is available, change family each round,
-  continuing from the family of the last round in the evidence. Different
-  families find different problems.
-- When only one family is available, keep going with it and say so in the
-  Result line.
+- Use only the models allowed in section 2. This includes the second
+  reviewer after a failure.
+- Among the allowed models, use the most capable.
+- When the allowed models come from more than one family, change family
+  each round, continuing from the family of the last round in the evidence.
+  Different families find different problems. When the author named an
+  order, follow it.
+- When only one family is allowed or available, keep going with it and say
+  so in the Result line.
+- Give the reviewer a report file,
+  `/tmp/pr-review-loop-<pr>-r<round>-report.md`, and a time limit that
+  fits the size of the branch. A large branch can take a reviewer more than
+  30 minutes.
 
 ## 6. Make fixes and commits
 
@@ -201,8 +301,14 @@ Stop the run when either is true:
   accepted Critical or Important findings, fix them, validate, and push, but
   do not review again. Mark those fixes `not reviewed by a fresh reviewer`.
 
+The final round still needs the author's ruling on its Minor, declined,
+deferred, and "Declined to judge" items. Never decline an item because no
+rounds are left.
+
 Then write the evidence (section 9) and ask about follow-up issues
-(section 10).
+(section 10). When you tell the author the run is done, list the fixes no
+fresh reviewer has seen, by finding ID with what each one fixed in plain
+words, and offer another run to review them.
 
 ## 8. Validate
 
@@ -231,9 +337,14 @@ Then write the evidence (section 9) and ask about follow-up issues
      head in the note when it differs.
    - **Last reviewed commit:** the commit the final round's fresh reviewer
      saw. When the evidence head differs, the fixes between them were not
-     reviewed by a fresh reviewer.
+     reviewed by a fresh reviewer. If the final round has no usable fresh
+     review, use `No fresh reviewer completed a review of this commit.` as
+     the review note instead.
    - **Result:** this run's outcome and number of rounds, and the counts of
-     fixed, declined, and deferred findings across all runs.
+     fixed, declined, and deferred findings across all runs. While the
+     outcome is `In progress`, also name the findings that still wait for
+     the author's ruling, such as `Awaiting a ruling: R2-12 to R2-15.` They
+     get a Fixed, Declined, or Deferred row once the author rules.
    - **For you to check:** the last round's callouts, merged with earlier
      callouts that still apply, then one line for the fixes made in the
      final round of this run, which no fresh reviewer has seen.
@@ -306,8 +417,11 @@ detail.
 
 ## 10. Ask about follow-up issues
 
-After a clean or capped run, list the deferred findings that say
-`not filed` and ask the author which should become issues. Create only the
+After a clean or capped run, ask the author which deferred findings that
+say `not filed` should become issues. Skip the findings the author already
+ruled on when they approved the deferral. Ask as "Ask the author for
+rulings" in section 4 describes, with the issue as the proposed fix and a
+recommendation for each. Create only the
 issues the author picks, following the project's GitHub rules, with
 `gh issue create`. Put the issue numbers in the Deferred table and write the
 evidence again as section 9 describes. The others stay `not filed`.

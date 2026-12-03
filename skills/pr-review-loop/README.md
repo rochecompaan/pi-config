@@ -14,11 +14,16 @@ author's agent answers it, and people pass messages between agents.
    clean.
 2. Runs up to three rounds. Each round starts a fresh reviewer on the whole
    branch, fixes accepted findings with one commit each, validates, and
-   pushes. Model families alternate between rounds when more than one is
-   available.
-3. Asks the author to approve every declined or deferred finding.
+   pushes. Reviewers use only the models the project or the author allows.
+   Model families alternate between rounds when more than one is allowed.
+3. Asks the author to approve every declined or deferred finding. Each
+   request explains the problem, why it matters, and a recommendation, so
+   the author can decide without reading the report. The author chooses to
+   go through them one by one or all at once. "Approve all" or a standing
+   ruling such as "fix every Minor finding" is enough.
 4. Stops after a clean round or after three rounds.
-5. Writes a "Review evidence" section into the PR description.
+5. Writes a "Review evidence" section into the PR description after every
+   round, so an interrupted run can be picked up from the PR.
 6. Asks which deferred findings should become issues.
 
 Run it again after you push code changes, for example in answer to a human

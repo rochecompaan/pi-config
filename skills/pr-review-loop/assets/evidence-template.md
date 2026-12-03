@@ -14,10 +14,14 @@ Values:
 
 - `{{HEAD_NOTE}}`: `the PR head when this was written`, or
   `the PR head was <sha> when this was written` when they differ.
-- `{{REVIEW_NOTE}}`: `A fresh reviewer saw this commit.`, or
+- `{{REVIEW_NOTE}}`: `A fresh reviewer saw this commit.`,
   `A fresh reviewer last saw <last reviewed sha>; later fixes are listed below.`
-  when the final round made fixes.
-- `{{OUTCOME}}`: `Clean`, `Cap reached`, or `Incomplete: <reason>`.
+  when the final round made fixes, or
+  `No fresh reviewer completed a review of this commit.` when the final
+  round has no usable fresh review.
+- `{{OUTCOME}}`: `Clean`, `Cap reached`, `In progress`, or
+  `Incomplete: <reason>`. `In progress` means the run wrote this after a
+  round and has not finished; add the findings that wait for a ruling.
 - `{{ROUNDS_WORD}}`: `round` or `rounds`.
 - `{{UNREVIEWED}}`: a check item for fixes made in the final round of the
   latest run, such as

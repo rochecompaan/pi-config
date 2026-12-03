@@ -75,10 +75,17 @@ rounds. The author already ruled on it. List it again only when the code
 changed or you have new evidence, and then name the earlier finding ID and
 say what changed.
 
+## Report file
+
+Write your report to `{{REPORT_FILE}}` as you go, section by section, and
+keep it up to date. When you finish, give the complete report as your final
+answer too. If you run out of time, the author reads the file.
+
 ## Read-only review
 
-Your review is read-only on this checkout. Do not change the working tree,
-the index, HEAD, or branch state in any way. Use `git show`, `git diff`, and
+Apart from the report file, your review is read-only on this checkout. Do
+not change the working tree, the index, HEAD, or branch state in any way.
+Use `git show`, `git diff`, and
 `git log` to inspect history. If you need a working copy of another
 revision, check it out into a separate temporary directory, for example
 `git worktree add /tmp/review-{{REVIEWED_SHA}} {{REVIEWED_SHA}}`. Never move
