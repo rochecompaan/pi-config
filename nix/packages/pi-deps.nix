@@ -60,15 +60,19 @@ else
     piAntigravityBridgePackageLock = ./pi-antigravity-bridge-package-lock.json;
 
     # Gemini provider that drives the user's own `agy` CLI (ACP engine).
+    # Follow fork branch fix/history-sync-continuation-rebuild until upstream
+    # EstebanForge/pi-extensions#40 lands in a release. Then return to npm-latest.
     # dependency-source: pi-antigravity-bridge
-    piAntigravityBridgeSrc = pkgs.fetchzip {
-      inherit (pins."pi-antigravity-bridge") url hash;
+    piAntigravityBridgeSrc = pkgs.fetchFromGitHub {
+      owner = "rochecompaan";
+      repo = "pi-extensions";
+      inherit (pins."pi-antigravity-bridge") rev hash;
     };
 
     piAntigravityBridge = pkgs.buildNpmPackage {
       pname = "pi-antigravity-bridge";
       inherit (pins."pi-antigravity-bridge") version;
-      src = piAntigravityBridgeSrc;
+      src = "${piAntigravityBridgeSrc}/packages/pi-antigravity-bridge";
 
       inherit (pins."pi-antigravity-bridge") npmDepsHash;
 
