@@ -29,6 +29,8 @@
             do
               ln -s "${piConfig}/$resource" "$agent_dir/$resource"
             done
+            mkdir -p "$agent_dir/antigravity-bridge"
+            ln -s "${piConfig}/antigravity-bridge/config.json" "$agent_dir/antigravity-bridge/config.json"
 
             check_load_failures() {
               log="$1"

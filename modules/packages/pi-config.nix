@@ -101,6 +101,8 @@
         cp ${settingsJson} "$out/settings.json"
         cp ${mcpJson} "$out/mcp.json"
         cp ${claudeBridgeJson} "$out/claude-bridge.json"
+        mkdir -p "$out/antigravity-bridge"
+        cp ${../../antigravity-bridge/config.json} "$out/antigravity-bridge/config.json"
         cp ${../../keybindings.json} "$out/keybindings.json"
 
         cp -r ${../../extensions} "$out/extensions"

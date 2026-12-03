@@ -1,0 +1,24 @@
+{
+  "engine": "acp",
+  "mode": "accept-edits",
+  "handoff": "sync",
+  "readOnly": false,
+  "skipPermissions": true,
+  "defaultModel": "gemini-4-hydrogen",
+  "defaultThinking": "medium",
+  "askTool": true,
+  "webTools": false,
+  "bridgeTools": "all",
+  "digest": true,
+  "systemPrompt": true,
+  "inactivityTimeoutMin": 5,
+  "approvals": {
+    "gateMode": "auto",
+    "mode": "ask"
+  },
+  "acp": {
+    "usageEstimate": "estimate",
+    "sessionTimeoutMs": 20000,
+    "sessionRetryOnTimeout": false
+  }
+}

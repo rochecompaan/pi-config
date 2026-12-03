@@ -98,6 +98,13 @@ let
             force = true;
             source = piResources.claudeBridgeJson;
           };
+          # Manage only config.json, not the directory: pi-antigravity-bridge
+          # writes sessions.json, models-cache.json, and acp-homes/ into
+          # ~/.pi/agent/antigravity-bridge/ at runtime.
+          ".pi/agent/antigravity-bridge/config.json" = {
+            force = true;
+            source = piResources.antigravityBridgeConfigJson;
+          };
           ".pi/agent/keybindings.json" = {
             force = true;
             source = piResources.keybindingsJson;

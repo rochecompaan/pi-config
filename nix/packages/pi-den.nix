@@ -30,6 +30,7 @@ let
       "AGENTS.md" = "${piConfig}/AGENTS.md";
       "mcp.json" = "${piConfig}/mcp.json";
       "claude-bridge.json" = "${piConfig}/claude-bridge.json";
+      "antigravity-bridge/config.json" = "${piConfig}/antigravity-bridge/config.json";
       "loadout.json" = "${piConfig}/loadout.json";
       "loadout-profiles.json" = "${piConfig}/loadout-profiles.json";
       "agents" = "${piConfig}/agents";

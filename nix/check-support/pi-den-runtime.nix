@@ -60,6 +60,7 @@ pkgs.runCommand "pi-den-runtime"
         "AGENTS.md",
         "mcp.json",
         "claude-bridge.json",
+        "antigravity-bridge/config.json",
         "loadout.json",
         "loadout-profiles.json",
         "agents",

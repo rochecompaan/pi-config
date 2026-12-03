@@ -84,10 +84,12 @@ let
 
   claudeBridgeJson = "${package}/claude-bridge.json";
 
+  antigravityBridgeConfigJson = "${package}/antigravity-bridge/config.json";
+
   keybindingsJson = "${package}/keybindings.json";
 
   resourcesPackage = pkgs.runCommand "roche-pi-resources" { } ''
-    mkdir -p "$out" "$out/profiles"
+    mkdir -p "$out" "$out/profiles" "$out/antigravity-bridge"
     ln -s ${package}/AGENTS.md "$out/AGENTS.md"
     ln -s ${settingsJson} "$out/settings.json"
     ln -s ${loadoutFiles}/loadout.json "$out/loadout.json"
@@ -95,6 +97,7 @@ let
     ln -s ${package}/loadout-catalog.json "$out/loadout-catalog.json"
     ln -s ${mcpJson} "$out/mcp.json"
     ln -s ${claudeBridgeJson} "$out/claude-bridge.json"
+    ln -s ${antigravityBridgeConfigJson} "$out/antigravity-bridge/config.json"
     ln -s ${keybindingsJson} "$out/keybindings.json"
     ln -s ${extensions} "$out/extensions"
     ln -s ${package}/agents "$out/agents"
@@ -107,6 +110,7 @@ let
 in
 {
   inherit
+    antigravityBridgeConfigJson
     claudeBridgeJson
     keybindingsJson
     dashboardConfigJson
