@@ -1,0 +1,32 @@
+diff --git a/src/acp/connection.ts b/src/acp/connection.ts
+index 6ea9194..03ccab4 100644
+--- a/src/acp/connection.ts
++++ b/src/acp/connection.ts
+@@ -386,13 +386,14 @@ export class AcpConnection {
+ 		images: Array<{ data: string; mimeType: string }> = [],
+ 		contextBlock?: { uri: string; text: string },
+ 	): Promise<{ stopReason: string; usage?: AgyUsage }> {
+-		// Block order: images, then the embedded-context resource (pi-side
+-		// digest), then the text question last (it refers to everything before
+-		// it). Shapes per the ACP v1 content-block schema; embeddedContext is
+-		// advertised in promptCapabilities (verified run 5).
++		// Put the current request ahead of sync replay history so a long
++		// resource cannot bury it. Keep the existing digest order.
++		const requestFirst = contextBlock?.uri === "urn:pi-bridge:history:v1";
++		const requestBlock = { type: "text", text };
+ 		const blocks: Array<Record<string, unknown>> = [
+ 			...images.map((i) => ({ type: "image", data: i.data, mimeType: i.mimeType })),
+ 		];
++		if (requestFirst) blocks.push(requestBlock);
+ 		if (contextBlock) {
+ 			blocks.push({
+ 				type: "resource",
+@@ -403,7 +404,7 @@ export class AcpConnection {
+ 				},
+ 			});
+ 		}
+-		blocks.push({ type: "text", text });
++		if (!requestFirst) blocks.push(requestBlock);
+ 		const result = (await this.request("session/prompt", {
+ 			sessionId,
+ 			prompt: blocks,

@@ -38,17 +38,14 @@
       "submodules": true
     },
     "pi-antigravity-bridge": {
-      "branch": "fix/history-sync-continuation-rebuild",
-      "channel": "git-branch-head",
-      "fetcher": "github-archive",
+      "channel": "npm-latest",
+      "fetcher": "fetchzip",
       "hash_field": "hash",
       "lock": {
         "kind": "maintained",
         "path": "nix/packages/pi-antigravity-bridge-package-lock.json"
       },
-      "package": "@estebanforge/pi-antigravity-bridge",
-      "repo": "https://github.com/rochecompaan/pi-extensions.git",
-      "version_style": "commit-date"
+      "package": "@estebanforge/pi-antigravity-bridge"
     },
     "pi-auto-reload": {
       "channel": "npm-latest",

@@ -26,10 +26,10 @@
     "url": "https://github.com/mattpocock/skills.git"
   },
   "pi-antigravity-bridge": {
-    "hash": "sha256-STFWb7uwppqUEfFxDjY8eHkvEGFdDrgXpQsRIAC1BRY=",
-    "npmDepsHash": "sha256-dGA662kCFgCCQgPNcLVC53D0boxiCunypt/y994ntBA=",
-    "rev": "89dfe42e19f5f61be9c781ecbb6d3eccd9d24cbc",
-    "version": "1.19.1-unstable-2026-12-03"
+    "hash": "sha256-xPiMvFr25NmTVBkMAwgbVKF6ht1G31NuxXogyRQdYR8=",
+    "npmDepsHash": "sha256-CMRJhowF8PqAdNNQjZU808l4fsLBgSRdG0DwdqAUYk0=",
+    "url": "https://registry.npmjs.org/@estebanforge/pi-antigravity-bridge/-/pi-antigravity-bridge-1.20.1.tgz",
+    "version": "1.20.1"
   },
   "pi-auto-reload": {
     "hash": "sha256-sYXAv6HRx/yzBWkNvwooTwJJGt+OAwttgztVeJrSJ1o=",
