@@ -21,8 +21,8 @@
     "version": "9.0.0"
   },
   "mattpocock-skills": {
-    "rev": "6f7f7831a625f040a8e06a0e7954826b87ce775a",
-    "sha256": "sha256-kM/OK6+kbTHzlN5d6wjL9hM80lolcSCoO8A1oRvEJEU=",
+    "rev": "9169c92c5e536f285f006f878095963b4afc675e",
+    "sha256": "sha256-s94/7q35fb6EYrElqOZpOhc2SgxzG1WYgCCIiya75yM=",
     "url": "https://github.com/mattpocock/skills.git"
   },
   "pi-antigravity-bridge": {
