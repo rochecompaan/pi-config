@@ -94,7 +94,7 @@
             required = {
                 "using-superpowers", "writing-plans", "test-driven-development",
                 "tdd", "implement", "code-review", "codebase-design", "domain-modeling",
-                "pi-subagents", "context-mode", "intervals-time-entries", "simple-english",
+                "pi-subagents", "context-mode", "simple-english",
             }
             matt_names = {
                 path.parent.name
@@ -102,6 +102,8 @@
             }
             assert matt_names, "Matt skills package is empty"
             assert required | matt_names <= set(skills), resources
+            # Intervals is reserved for the dedicated time-tracking session.
+            assert "intervals-time-entries" not in skills, resources
             assert resources["appendSystemPrompt"] == "", resources
             PY
 

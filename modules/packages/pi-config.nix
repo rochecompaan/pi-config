@@ -12,7 +12,6 @@
       piPackage = import ../../nix/packages/pi-patched.nix {
         inherit pkgs upstreamPi;
       };
-      piIntervals = self'.packages."pi-intervals";
 
       # Use the current Claude Code CLI from llm-agents instead of the bridge's
       # bundled Agent SDK executable. This keeps Claude model support current
@@ -115,8 +114,6 @@
         cp -r ${../../profiles}/pi-subagents "$out/profiles/pi-subagents"
 
         chmod u+w "$out/extensions" "$out/skills"
-        ln -s ${piIntervals} "$out/extensions/pi-intervals"
-        ln -s ${piIntervals}/skills/intervals-time-entries "$out/skills/intervals-time-entries"
         ln -s ${piDeps.simpleEnglishSrc}/skills/simple-english "$out/skills/simple-english"
 
         chmod u+w "$out/themes"

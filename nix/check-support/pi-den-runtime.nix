@@ -204,7 +204,7 @@ pkgs.runCommand "pi-den-runtime"
     PY
 
     # Extension data follows the selected agent directory.
-    for state in context-mode/sessions intervals remote-pi/.pi/remote/skills/agent-network; do
+    for state in context-mode/sessions remote-pi/.pi/remote/skills/agent-network; do
       if [ ! -d "$PI_CODING_AGENT_DIR/$state" ]; then
         echo "extension state is not in the agent directory: $state" >&2
         exit 1
