@@ -322,31 +322,55 @@ else
           chmod +x $out/bin/codegraph
         '';
 
-    contextMode = pkgs.buildNpmPackage {
-      pname = "context-mode";
-      inherit (pins."context-mode") version;
-      src = contextModeSrc;
+    # context-mode 2.x ships as prebuilt bundles with no npm dependencies and
+    # needs Node >= 24.15 for node:sqlite.
+    contextMode =
+      pkgs.runCommand "context-mode-${pins."context-mode".version}"
+        { nativeBuildInputs = [ pkgs.gnutar ]; }
+        ''
+          pkg=$out/lib/node_modules/context-mode
+          mkdir -p $pkg
+          tar -xzf ${contextModeSrc} -C $pkg --strip-components=1
+          chmod -R u+w $pkg
 
-      inherit (pins."context-mode") npmDepsHash;
+          # Keep Pi's context-mode data with the rest of Pi's state when a
+          # launcher, such as a sandbox, selects another agent directory.
+          # An explicit CONTEXT_MODE_DATA_DIR wins.
+          substituteInPlace $pkg/pi/index.js \
+            --replace-fail \
+              'function piExtension(pi) {' \
+              'function piExtension(pi) {
+            const agentDir = process.env.PI_CODING_AGENT_DIR?.trim();
+            if (agentDir && !process.env.CONTEXT_MODE_DATA_DIR?.trim()) {
+              process.env.CONTEXT_MODE_DATA_DIR = agentDir + "/context-mode";
+            }'
 
-      dontNpmBuild = true;
-      makeCacheWritable = true;
-      npmInstallFlags = [ "--omit=dev" ];
+          # Under Pi's Bun executable, background jobs look for node on PATH.
+          # Pin them to a Node runtime that provides node:sqlite.
+          substituteInPlace $pkg/pi/index.js \
+            --replace-fail \
+              'execPath: process.execPath }, find2 = findRuntime) {' \
+              'execPath: process.execPath }, find2 = () => "${pkgs.nodejs}/bin/node") {'
 
-      patches = [ ../../patches/context-mode-pi-agent-dir.patch ];
+          mkdir -p $out/bin
+          cat > $out/bin/context-mode <<EOF
+          #!${pkgs.runtimeShell}
+          exec ${pkgs.nodejs}/bin/node $pkg/cli.mjs "\$@"
+          EOF
 
-      postPatch = ''
-        cp ${../../context-mode-package-lock.json} package-lock.json
-
-        # The Pi adapter runs inside Pi's Bun executable and spawns its MCP
-        # server through a runtime discovered on PATH. Pin that child to the
-        # Node runtime used to build better-sqlite3 so their ABIs stay aligned.
-        substituteInPlace build/adapters/pi/mcp-bridge.js \
-          --replace-fail \
-            'const detect = deps.detect ?? (() => detectRuntimes());' \
-            'const detect = deps.detect ?? (() => ({ javascript: "${pkgs.nodejs}/bin/node" }));'
-      '';
-    };
+          # Claude Code MCP server. Keep its data in Claude's config directory
+          # instead of the shared ~/.context-mode default. ctx_execute looks up
+          # node on PATH, so make sure one is there.
+          cat > $out/bin/context-mode-claude-mcp <<EOF
+          #!${pkgs.runtimeShell}
+          export PATH="\''${PATH:+\$PATH:}${pkgs.nodejs}/bin"
+          if [ -z "\''${CONTEXT_MODE_DATA_DIR:-}" ]; then
+            export CONTEXT_MODE_DATA_DIR="\''${CLAUDE_CONFIG_DIR:-\$HOME/.claude}/context-mode"
+          fi
+          exec ${pkgs.nodejs}/bin/node $pkg/server.mjs --agent claude-code "\$@"
+          EOF
+          chmod +x $out/bin/context-mode $out/bin/context-mode-claude-mcp
+        '';
   in
   {
     inherit

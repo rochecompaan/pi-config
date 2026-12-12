@@ -61,15 +61,9 @@
           }
         )
       );
-      mcpJson = pkgs.writeText "mcp.json" (
-        builtins.toJSON {
-          mcpServers = {
-            context-mode = {
-              command = "${piDeps.contextMode}/bin/context-mode";
-            };
-          };
-        }
-      );
+      # The context-mode Pi extension registers its tools in-process, so Pi
+      # needs no context-mode MCP server.
+      mcpJson = pkgs.writeText "mcp.json" (builtins.toJSON { mcpServers = { }; });
       stylixJson = pkgs.writeText "stylix.json" (builtins.toJSON stylixTheme);
 
       voiceNativeLoadExtension = pkgs.writeText "pi-voice-native-load.ts" ''

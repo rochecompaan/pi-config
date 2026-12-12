@@ -30,7 +30,7 @@ pkgs.runCommand "roche-pi-den-bundle"
       claude = {
         skills = claudeSkills;
         mcpServers.context-mode = {
-          command = "${piDeps.contextMode}/bin/context-mode";
+          command = "${piDeps.contextMode}/bin/context-mode-claude-mcp";
           args = [ ];
         };
       };

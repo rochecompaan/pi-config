@@ -41,7 +41,7 @@ class LoadoutRuntimeTest(unittest.TestCase):
         path.write_bytes(content)
         return content
 
-    def probe(self, commands=(), flags=(), before_reconnect=(), env=None):
+    def probe(self, commands=(), flags=(), env=None):
         output = self.root / "probe.json"
         env = {
             **os.environ,
@@ -52,7 +52,7 @@ class LoadoutRuntimeTest(unittest.TestCase):
         result = subprocess.run(
             [PI, "--no-session", "--extension", PROBE,
              "--provider", "pi-bootstrap-probe", "--model", "probe", *flags,
-             "-p", *before_reconnect, "/mcp reconnect context-mode", *commands,
+             "-p", *commands,
              "Inspect selection."],
             cwd=self.root, env=env, text=True, capture_output=True, timeout=60,
         )
@@ -79,7 +79,7 @@ class LoadoutRuntimeTest(unittest.TestCase):
         result = self.probe()
         self.assertIn("agent-network", result["skills"])
         self.assertIn("subagents_enable", result["active"])
-        self.assertIn("mcp__context_mode__ctx_execute", result["active"])
+        self.assertIn("ctx_execute", result["active"])
         self.assert_profile(result, "superpowers")
 
     def test_default_matt_keeps_late_resources_without_superpowers(self):
@@ -88,10 +88,6 @@ class LoadoutRuntimeTest(unittest.TestCase):
 
     def test_named_profile_switch_overrides_the_startup_selection(self):
         self.assert_profile(self.probe(commands=["/loadout use matt"]), "matt")
-
-    def test_named_switch_before_mcp_connects_preserves_the_new_selection(self):
-        result = self.probe(before_reconnect=["/loadout use matt"])
-        self.assert_profile(result, "matt")
 
     def test_saved_skills_filter_an_earlier_forced_system_prompt(self):
         # Other packages override the prompt before loadout filters its skills.
@@ -168,8 +164,8 @@ class LoadoutRuntimeTest(unittest.TestCase):
                     if exposure in {"codemode", "deferred"}}
         expected = set(result["all"]) - indirect - {"pi_loadout_codemode_only"}
         self.assertEqual(result["active"], sorted(expected))
-        self.assertIn("mcp__context_mode__ctx_execute", result["all"])
-        self.assertNotIn("mcp__context_mode__ctx_execute", result["active"])
+        # context-mode marks its tools essential, so they stay active.
+        self.assertIn("ctx_execute", result["active"])
 
 
 if __name__ == "__main__":

@@ -104,14 +104,14 @@ pkgs.runCommand "den-bundle-claude"
     PY
     ${pkgs.python3}/bin/python "$TMPDIR/check-resources.py"
 
-    mkdir -m 0700 -p "$TMPDIR/home" "$TMPDIR/claude"
-    printf '%s\n' \
-      '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"den-bundle-check","version":"1"}}}' \
-      | env -i HOME="$TMPDIR/home" CLAUDE_CONFIG_DIR="$TMPDIR/claude" \
-          "$contextModeCommand" > "$TMPDIR/context-mode.out"
-    grep -Fq '"id":1' "$TMPDIR/context-mode.out"
-    test -d "$TMPDIR/claude/context-mode/sessions"
-    test ! -e "$TMPDIR/home/.pi/context-mode"
+    mkdir -m 0700 -p "$TMPDIR/home" "$TMPDIR/claude" "$TMPDIR/work"
+    (
+      cd "$TMPDIR/work"
+      env -i HOME="$TMPDIR/home" CLAUDE_CONFIG_DIR="$TMPDIR/claude" \
+        ${pkgs.python3}/bin/python -I ${./context-mode-mcp-probe.py} "$contextModeCommand"
+    )
+    test -d "$TMPDIR/claude/context-mode/projects"
+    test -z "$(ls -A "$TMPDIR/home")"
 
     touch "$out"
   ''

@@ -18,10 +18,6 @@
       "channel": "npm-latest",
       "fetcher": "fetchurl",
       "hash_field": "hash",
-      "lock": {
-        "kind": "maintained",
-        "path": "context-mode-package-lock.json"
-      },
       "package": "context-mode"
     },
     "diff": {
@@ -175,8 +171,7 @@
         "context-mode"
       ],
       "paths": [
-        "nix/dependency-pins.json",
-        "context-mode-package-lock.json"
+        "nix/dependency-pins.json"
       ],
       "sources": [
         "context-mode"

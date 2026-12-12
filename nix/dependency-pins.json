@@ -10,10 +10,9 @@
     "version": "1.6.7"
   },
   "context-mode": {
-    "hash": "sha256-CcQeTPd7IVZsdrjqL9vX89gjBV/uLwLCFm/Vu1ddryw=",
-    "npmDepsHash": "sha256-0e3oGyZMLYA8Li1rRxpmqTa222v0u7nK5+5cjSgZnrM=",
-    "url": "https://registry.npmjs.org/context-mode/-/context-mode-1.0.169.tgz",
-    "version": "1.0.169"
+    "hash": "sha256-OtIn9o/ABrDCpM/3x3pqYJvbQE9XXGuZ/xZ5kGfbNbE=",
+    "url": "https://registry.npmjs.org/context-mode/-/context-mode-2.2.14.tgz",
+    "version": "2.2.14"
   },
   "diff": {
     "sha256": "sha256-uJi/I8lVlGB1duJd3UAT8dUe0OhiqvBzKBWDDIeztY8=",

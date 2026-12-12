@@ -94,7 +94,7 @@
             required = {
                 "using-superpowers", "writing-plans", "test-driven-development",
                 "tdd", "implement", "code-review", "codebase-design", "domain-modeling",
-                "pi-subagents", "context-mode", "simple-english",
+                "pi-subagents", "ctx-stats", "simple-english",
             }
             matt_names = {
                 path.parent.name
