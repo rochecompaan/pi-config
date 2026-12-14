@@ -12,17 +12,20 @@
  		if (!injectBootstrap) return;
  		if (event.messages.some(messageContainsBootstrap)) return;
  
-@@ -54,6 +57,20 @@
+@@ -54,6 +57,23 @@
  	});
  }
  
 +function bootstrapSkillEnabled(systemPrompt: string, cwd: string): boolean {
 +	// Find Pi's last exact cwd section, not a cwd tag quoted in instructions.
-+	// Only its immediately preceding skills section advertises active skills.
++	// Only its immediately preceding skills section (before an optional <model>
++	// section added in Pi 1.10+) advertises active skills.
 +	const cwdSection = `\n\n<cwd>\n${cwd.replace(/\\/g, "/")}\n</cwd>`;
 +	const cwdBoundary = systemPrompt.lastIndexOf(cwdSection);
 +	if (cwdBoundary === -1) return false;
-+	const beforeCwd = systemPrompt.slice(0, cwdBoundary);
++	const beforeCwd = systemPrompt
++		.slice(0, cwdBoundary)
++		.replace(/\n\n<model>\n(?:(?!<\/model>)[\s\S])*\n<\/model>$/, "");
 +	const skillsStart = beforeCwd.lastIndexOf("\n\n<skills>\n");
 +	if (skillsStart === -1 || !beforeCwd.endsWith("\n</skills>")) return false;
 +	const skillsSection = beforeCwd.slice(skillsStart);

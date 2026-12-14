@@ -10,7 +10,7 @@ const { default: superpowers } = await import(pathToFileURL(resolve(
 const marker = "superpowers:using-superpowers bootstrap for pi";
 
 // The extension is real; this harness supplies only Pi's event/context boundary.
-function session(initialSkills = [], { addendum = "", project = "" } = {}) {
+function session(initialSkills = [], { addendum = "", project = "", modelSection = "" } = {}) {
   const handlers = new Map();
   let prompt;
   const select = (skills) => {
@@ -32,6 +32,7 @@ ${skills.map((name) => `  <skill>
   </skill>`).join("\n")}
 </available_skills>
 </skills>`);
+    if (modelSection) sections.push(`<model>\n${modelSection}\n</model>`);
     sections.push("<cwd>\n/project\n</cwd>");
     prompt = sections.join("\n\n");
   };
@@ -175,4 +176,16 @@ test("the bootstrap stays after compaction summaries and before user messages", 
   assert.equal(result.messages[0], summary);
   assert.equal(hasReminder({ messages: [result.messages[1]] }), true);
   assert.equal(result.messages[2], user);
+});
+
+test("a model section between skills and cwd preserves bootstrap detection", async () => {
+  const modelSection = "You are powered by the model probe (provider: pi-bootstrap-probe).";
+  const enabled = session(["using-superpowers"], { modelSection });
+  assert.equal(hasReminder(await enabled.context()), true);
+
+  const disabledWithDecoy = session([], {
+    addendum: `<skills>\n${enabledDecoy}\n</skills>`,
+    modelSection,
+  });
+  assert.equal(await disabledWithDecoy.context(), undefined);
 });
