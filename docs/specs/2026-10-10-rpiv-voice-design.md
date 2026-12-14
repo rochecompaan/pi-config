@@ -71,5 +71,5 @@ Record any check that cannot run. Do not claim microphone verification from an i
 
 Do not add a new shortcut, cloud speech recognition, text-to-speech, or another language package.
 Do not migrate or delete existing user model files or voice configuration.
-Do not change Den permissions or upstream model storage paths.
+Do not change sandbox permissions or upstream model storage paths.
 Do not modify the Pi executable, flake inputs, or `pi-intervals` source.
