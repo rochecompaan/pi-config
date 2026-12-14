@@ -47,9 +47,9 @@
     "version": "0.1.11"
   },
   "pi-context-paging": {
-    "hash": "sha256-ZyHTj/flFvr3O0tj+CsV+ezHAEEzWqJqvmaNTC9SMVY=",
-    "rev": "1b00321453c23c34f523fccbbc81873cb073619a",
-    "version": "0.3.12-1b00321"
+    "hash": "sha256-Hjz2pIeKpQB4gFXjtV0R/Gdjxk6xAvnHOtHEXZMD5K4=",
+    "rev": "0710403321dd6a9da9f8825e2c9c259565bf4acc",
+    "version": "0.4.0-0710403"
   },
   "pi-intervals": {
     "hash": "sha256-w9hGXShosGPeco1UB2AvzPL85e0HmVN75NbUdPC6IXE=",
