@@ -116,11 +116,11 @@ test("enabling using-superpowers injects the real bootstrap", async () => {
   assert.equal(hasReminder(await s.context()), true);
 });
 
-test("the reminder is not repeated on ordinary later runs", async () => {
+test("the reminder stays injected on later runs while enabled", async () => {
   const s = session(["using-superpowers"]);
   assert.equal(hasReminder(await s.context()), true);
   await s.emit("agent_end");
-  assert.equal(await s.context(), undefined);
+  assert.equal(hasReminder(await s.context()), true);
 });
 
 test("enabling the skill after an inactive run issues the reminder", async () => {

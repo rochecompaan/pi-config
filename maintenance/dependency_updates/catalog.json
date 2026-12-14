@@ -120,10 +120,6 @@
       "channel": "npm-latest",
       "fetcher": "fetchzip",
       "hash_field": "hash",
-      "lock": {
-        "kind": "maintained",
-        "path": "nix/packages/pi-vim-package-lock.json"
-      },
       "package": "pi-vim"
     },
     "remote-pi-extension": {
@@ -290,8 +286,7 @@
         "pi-vim"
       ],
       "paths": [
-        "nix/dependency-pins.json",
-        "nix/packages/pi-vim-package-lock.json"
+        "nix/dependency-pins.json"
       ],
       "sources": [
         "pi-vim"

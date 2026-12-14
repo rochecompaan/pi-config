@@ -34,27 +34,10 @@ else
       ];
     };
 
-    piVimPackageLock = ./pi-vim-package-lock.json;
-
     # dependency-source: pi-vim
-    piVimSrc = pkgs.fetchzip {
+    piVim = pkgs.fetchzip {
+      name = "pi-vim-${pins."pi-vim".version}";
       inherit (pins."pi-vim") url hash;
-    };
-
-    piVim = pkgs.buildNpmPackage {
-      pname = "pi-vim";
-      inherit (pins."pi-vim") version;
-      src = piVimSrc;
-
-      inherit (pins."pi-vim") npmDepsHash;
-
-      dontNpmBuild = true;
-      makeCacheWritable = true;
-      npmInstallFlags = [ "--omit=dev" ];
-
-      postPatch = ''
-        cp ${piVimPackageLock} package-lock.json
-      '';
     };
 
     piAntigravityBridgePackageLock = ./pi-antigravity-bridge-package-lock.json;
@@ -69,8 +52,6 @@ else
       pname = "pi-antigravity-bridge";
       inherit (pins."pi-antigravity-bridge") version;
       src = piAntigravityBridgeSrc;
-      # Local trial of pi-extensions commit 8a8d98c. Remove when released upstream.
-      patches = [ ../../patches/pi-antigravity-bridge-request-first.patch ];
 
       inherit (pins."pi-antigravity-bridge") npmDepsHash;
 
@@ -408,7 +389,7 @@ else
       "${mattPocockSkills}"
       "${superpowers}"
       "${piSubagents}/lib/node_modules/pi-subagents"
-      "${piVim}/lib/node_modules/pi-vim"
+      "${piVim}"
       "${remotePiExtension}/lib/node_modules/remote-pi"
     ];
 

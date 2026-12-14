@@ -6,7 +6,7 @@
  import { join } from "node:path";
  import type {
    ExtensionAPI,
-@@ -12,7 +11,7 @@
+@@ -12,7 +11,7 @@ import type {
    ToolLoadoutChanges,
  } from "@earendil-works/pi-coding-agent";
  import * as piCodingAgent from "@earendil-works/pi-coding-agent";
@@ -15,19 +15,19 @@
  import { Type } from "typebox";
  import {
    Container,
-@@ -32,8 +31,9 @@
+@@ -32,8 +31,9 @@ import {
  const DESCRIPTION_LINES = 3;
  const STATE_CUSTOM_TYPE = "pi-loadout:selection";
  const LOG_CUSTOM_TYPE = "pi-loadout:loadout changed";
 -const GLOBAL_LOADOUT_PATH = join(homedir(), ".pi", "agent", "loadout.json");
 -const PROFILES_PATH = join(homedir(), ".pi", "agent", "loadout-profiles.json");
-+// getAgentDir() honors PI_CODING_AGENT_DIR, as Den and project shells set it.
++// getAgentDir() honors PI_CODING_AGENT_DIR when set by project shells.
 +const GLOBAL_LOADOUT_PATH = join(getAgentDir(), "loadout.json");
 +const PROFILES_PATH = join(getAgentDir(), "loadout-profiles.json");
  const PROFILE_NAME_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
  const CODEMODE_TOOL = "codemode";
- /**
-@@ -637,7 +637,7 @@
+ /** MCP resource tools, which reach every server with resources. */
+@@ -967,7 +967,7 @@ export default function loadoutExtension(pi: ExtensionAPI) {
    }
  
    function writeProfilesFile(file: ProfilesFile) {
@@ -36,7 +36,7 @@
      const ordered: ProfilesFile = { profiles: {} };
      if (file.defaultProfile) ordered.defaultProfile = file.defaultProfile;
      for (const name of Object.keys(file.profiles).sort()) ordered.profiles[name] = file.profiles[name];
-@@ -701,7 +701,7 @@
+@@ -1036,7 +1036,7 @@ export default function loadoutExtension(pi: ExtensionAPI) {
    }
  
    function writeGlobalLoadout(state: StoredState) {

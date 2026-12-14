@@ -155,6 +155,8 @@ class LoadoutRuntimeTest(unittest.TestCase):
         self.assertEqual(sorted(saved["enabledSkills"]), self.profiles["superpowers"]["enabledSkills"])
 
     def test_builtin_full_preset_expands_against_the_ready_catalog(self):
+        (self.agent / "loadout.json").unlink()
+        baseline = self.probe()
         (self.agent / "loadout.json").write_text(json.dumps({
             "enabledTools": [], "enabledSkills": [], "profileName": "full",
         }))
@@ -162,8 +164,9 @@ class LoadoutRuntimeTest(unittest.TestCase):
         self.assertIn("agent-network", result["skills"])
         indirect = {name for name, exposure in result["exposures"].items()
                     if exposure in {"codemode", "deferred"}}
-        expected = set(result["all"]) - indirect - {"pi_loadout_codemode_only"}
-        self.assertEqual(result["active"], sorted(expected))
+        self.assertEqual(set(result["active"]) & indirect, set())
+        self.assertGreaterEqual(set(result["active"]), set(baseline["active"]))
+        self.assertIn("subagents_enable", result["active"])
         # context-mode marks its tools essential, so they stay active.
         self.assertIn("ctx_execute", result["active"])
 

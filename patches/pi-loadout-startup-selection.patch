@@ -1,77 +1,100 @@
 --- a/extensions/index.ts
 +++ b/extensions/index.ts
-@@ -142,6 +142,7 @@
+@@ -176,6 +176,8 @@ export default function loadoutExtension(pi: ExtensionAPI) {
    let enabledSkills = new Set<string>();
    let skillLoadoutExplicit = false;
    let currentProfileName: string | undefined;
 +  let startupSelection: Selection | undefined;
++  let startupLegacyFull = false;
    // Tool names from a restored/applied loadout that are not registered yet (for example MCP tools
    // whose server is still connecting). They are applied once the tools show up.
    let pendingDirectTools = new Set<string>();
-@@ -248,11 +249,11 @@
+@@ -317,14 +319,14 @@ export default function loadoutExtension(pi: ExtensionAPI) {
    }
  
    function currentSelection(): Selection {
 -    const tools = currentDirectTools();
+-    const codemode = normalizeCodemodeTools(codemodeTools, tools);
 +    const tools = startupSelection?.tools ?? currentDirectTools();
++    const codemode = startupSelection?.codemode ?? normalizeCodemodeTools(codemodeTools, tools);
      return {
        tools,
--      codemode: normalizeCodemodeTools(codemodeTools, tools),
+       codemode,
+-      deferred: normalizeDeferredTools(deferredTools, tools, codemode),
+-      disabled: normalizeDisabledTools(disabledTools, tools),
 -      skills: normalizeEnabledSkills(activeSkillNames()),
-+      codemode: startupSelection?.codemode ?? normalizeCodemodeTools(codemodeTools, tools),
++      deferred: startupSelection?.deferred ?? normalizeDeferredTools(deferredTools, tools, codemode),
++      disabled: startupSelection?.disabled ?? normalizeDisabledTools(disabledTools, tools),
 +      skills: new Set(skillLoadoutExplicit ? enabledSkills : activeSkillNames()),
      };
    }
  
-@@ -499,11 +500,10 @@
+@@ -800,14 +802,12 @@ export default function loadoutExtension(pi: ExtensionAPI) {
    }
  
    function selectionFromProfile(profile: Profile): Selection {
 -    const tools = normalizeEnabledTools(profile.enabledTools);
+-    const codemode = normalizeCodemodeTools(profile.codemodeTools ?? [], tools);
      return {
 -      tools,
--      codemode: normalizeCodemodeTools(profile.codemodeTools ?? [], tools),
+-      codemode,
+-      deferred: normalizeDeferredTools(profile.deferredTools ?? [], tools, codemode),
+-      disabled: normalizeDisabledTools(profile.disabledTools ?? [], tools),
 -      skills: normalizeEnabledSkills(profile.enabledSkills),
 +      tools: new Set(profile.enabledTools),
 +      codemode: new Set(profile.codemodeTools ?? []),
++      deferred: new Set(profile.deferredTools ?? []),
++      disabled: new Set(profile.disabledTools ?? []),
 +      skills: new Set(profile.enabledSkills),
      };
    }
  
-@@ -760,7 +760,9 @@
+@@ -1109,7 +1109,10 @@ export default function loadoutExtension(pi: ExtensionAPI) {
    }
  
    function applySelectionInMemory(next: Selection) {
 -    enabledSkills = normalizeEnabledSkills(next.skills);
 +    // Reapply after Pi finishes startup without dropping late-discovered names.
 +    startupSelection = next;
++    startupLegacyFull = false;
 +    enabledSkills = new Set(next.skills);
      skillLoadoutExplicit = true;
-     applyTools(next.tools, next.codemode);
+     applyTools(next.tools, next.codemode, next.deferred, next.disabled);
    }
-@@ -777,7 +779,7 @@
-     return {
-       tools,
-       codemode: normalizeCodemodeTools(selection.codemode, tools),
+@@ -1132,7 +1135,7 @@ export default function loadoutExtension(pi: ExtensionAPI) {
+       codemode,
+       deferred: normalizeDeferredTools(selection.deferred, tools, codemode),
+       disabled: normalizeDisabledTools(selection.disabled, tools),
 -      skills: normalizeEnabledSkills(selection.skills),
 +      skills: new Set(selection.skills),
      };
    }
  
-@@ -959,6 +961,11 @@
+@@ -1340,11 +1343,22 @@ export default function loadoutExtension(pi: ExtensionAPI) {
+         };
  
-   function restoreFromBranch(ctx: ExtensionContext) {
      const state = readBranchLoadout(ctx) ?? readGlobalLoadout();
-+    startupSelection = state ? {
-+      tools: new Set(state.enabledTools),
-+      codemode: new Set(state.codemodeTools ?? []),
-+      skills: new Set(state.enabledSkills ?? allSkillNames()),
-+    } : undefined;
-     // Built-in presets are dynamic: re-expand them against the currently available
-     // tools/skills instead of replaying a frozen list, so they self-heal when the
-     // installed tool/skill set changes between sessions.
-@@ -971,7 +978,7 @@
-       return;
++    startupLegacyFull = false;
++    startupSelection = state
++      ? {
++          tools: new Set(state.enabledTools),
++          codemode: new Set(state.codemodeTools ?? []),
++          deferred: new Set(state.deferredTools ?? []),
++          disabled: new Set(state.disabledTools ?? []),
++          skills: new Set(state.enabledSkills ?? allSkillNames()),
++        }
++      : undefined;
+     // Entries saved under the removed `full`/`minimal` presets: `full` was re-expanded against the
+     // installed tools, so it becomes Pi's default; `minimal` replays its saved lists. Neither keeps
+     // the preset name, unless a user preset has that name now.
+     if (state?.profileName && LEGACY_PRESET_NAMES.has(state.profileName) && !readProfilesFile().profiles[state.profileName]) {
+       if (state.profileName === "full") {
++        startupLegacyFull = true;
+         enabledSkills = new Set(allSkillNames());
+         skillLoadoutExplicit = true;
+         currentProfileName = undefined;
+@@ -1359,7 +1373,7 @@ export default function loadoutExtension(pi: ExtensionAPI) {
+       state.profileName = undefined;
      }
      skillLoadoutExplicit = !!state?.enabledSkills;
 -    enabledSkills = state?.enabledSkills ? normalizeEnabledSkills(state.enabledSkills) : new Set(allSkillNames());
@@ -79,36 +102,37 @@
      currentProfileName = state?.profileName;
      if (!currentProfileName) {
        const file = readProfilesFile();
-@@ -1033,6 +1040,18 @@
+@@ -1494,6 +1508,19 @@ export default function loadoutExtension(pi: ExtensionAPI) {
    });
  
    pi.on("before_agent_start", async (event, ctx) => {
-+    if (startupSelection) {
++    if (startupLegacyFull) {
++      enabledSkills = new Set(allSkillNames());
++      applyTools(piDefaultTools(), new Set(), new Set(), new Set());
++      startupLegacyFull = false;
++      startupSelection = undefined;
++      updateStatus(ctx);
++    } else if (startupSelection) {
 +      // Startup can overwrite session_start's active tools. Restore once after
 +      // that setup, without undoing later tool_search or user selections.
-+      if (currentProfileName && isLoadoutPresetName(currentProfileName)) {
-+        enabledSkills = presetSkills(currentProfileName);
-+        applyTools(presetTools(currentProfileName), new Set());
-+      } else {
-+        applyTools(startupSelection.tools, startupSelection.codemode);
-+      }
++      applyTools(startupSelection.tools, startupSelection.codemode, startupSelection.deferred, startupSelection.disabled);
 +      startupSelection = undefined;
 +      updateStatus(ctx);
 +    }
      // Apply loadout entries for tools that registered late (e.g. MCP servers that connected after
      // session start), and keep the codemode-only helper after `codemode` in the active order.
      if (resolvePendingTools()) updateStatus(ctx);
-@@ -1042,6 +1061,13 @@
-     if (skills.length === 0) return;
+@@ -1505,6 +1532,13 @@ export default function loadoutExtension(pi: ExtensionAPI) {
  
      if (!skillLoadoutExplicit) return;
-+
+ 
 +    // A forced prompt is opaque: changing its structured skills has no effect.
 +    // Keep filtering the rendered prompt when another extension overrides it.
 +    if (event.systemPromptOptions.forceSystemPrompt !== undefined) {
 +      const selectedSkills = skills.filter((skill) => enabledSkills.has(skill.name));
 +      return { systemPrompt: replaceSkillsBlock(event.systemPrompt, selectedSkills) };
 +    }
- 
++
      const availableNames = new Set(skills.map((skill) => skill.name));
      const normalized = new Set([...enabledSkills].filter((name) => availableNames.has(name)));
+     const filteredSkills = skills.filter((skill) => normalized.has(skill.name));

@@ -6,9 +6,9 @@
  import { homedir } from "node:os";
  import { join } from "node:path";
  import type {
-@@ -148,6 +148,23 @@
-   let pendingDirectTools = new Set<string>();
-   let pendingCodemodeTools = new Set<string>();
+@@ -191,6 +191,23 @@ export default function loadoutExtension(pi: ExtensionAPI) {
+   // untouched so they are neither re-activated without authorization nor clobbered on /tree.
+   let startupInactiveDirectTools = new Set<string>();
  
 +  function isNixManaged(path: string): boolean {
 +    try {
@@ -30,23 +30,23 @@
    function allTools(): ToolInfo[] {
      const byName = new Map<string, ToolInfo>();
      for (const tool of pi.getAllTools()) {
-@@ -806,6 +823,7 @@
+@@ -1169,6 +1186,7 @@ export default function loadoutExtension(pi: ExtensionAPI) {
    }
  
    function saveGlobalLoadout(selection: Selection, ctx: ExtensionContext) {
 +    if (!canWriteLoadout(GLOBAL_LOADOUT_PATH, ctx)) return;
      const target = normalizeSelection(selection);
-     writeGlobalLoadout(toStoredState(target.tools, target.skills, currentProfileName, target.codemode));
+     writeGlobalLoadout(toStoredState(target, currentProfileName));
      ctx.ui.notify(
-@@ -897,6 +915,7 @@
+@@ -1258,6 +1276,7 @@ export default function loadoutExtension(pi: ExtensionAPI) {
        return false;
      }
  
 +    if (!canWriteLoadout(PROFILES_PATH, ctx)) return false;
      const target = normalizeSelection(selection);
-     const state = toStoredState(target.tools, target.skills, undefined, target.codemode);
+     const state = toStoredState(target);
      const file = readProfilesFile();
-@@ -920,6 +939,7 @@
+@@ -1283,6 +1302,7 @@ export default function loadoutExtension(pi: ExtensionAPI) {
        return false;
      }
  
@@ -54,21 +54,22 @@
      const file = readProfilesFile();
      if (!file.profiles[name]) {
        ctx.ui.notify(`Unknown loadout preset: ${name}`, "warning");
-@@ -1132,16 +1152,19 @@
-       "  /loadout full     Enable every tool (codemode/MCP tools stay codemode-only) and skill",
-       "  /loadout minimal  Enable only built-in tools and skills",
+@@ -1604,10 +1624,10 @@ export default function loadoutExtension(pi: ExtensionAPI) {
+       "/loadout commands:",
+       "  /loadout          Open interactive picker",
        "  /loadout default  Apply saved global default loadout",
 -      "  /loadout save <name>    Save current loadout as user preset",
 +      ...(isNixManaged(PROFILES_PATH) ? [] : ["  /loadout save <name>    Save current loadout as user preset"]),
-       "  /loadout use <name>     Apply built-in, default, or user preset",
-       "  /loadout list           List built-in and user presets",
+       "  /loadout use <name>     Apply the default or a user preset",
+       "  /loadout list           List the default and user presets",
 -      "  /loadout delete <name>  Delete user preset",
 +      ...(isNixManaged(PROFILES_PATH) ? [] : ["  /loadout delete <name>  Delete user preset"]),
-       "  /loadout mode <direct|codemode|off> <tool...>",
-       "                    Set how tools are reached: declared directly, only via codemode, or off",
-       "                    (tool names accept * wildcards, e.g. mcp__linear__*)",
+       "  /loadout mode <direct|codemode|deferred|off> <tool...>",
+       "                    Set a tool's exposure: declared to the model, called from codemode",
+       "                    scripts (listed), called from scripts but unlisted, or off",
+@@ -1616,6 +1636,9 @@ export default function loadoutExtension(pi: ExtensionAPI) {
        "  /loadout status   Print current active tools and skills",
-       "  /loadout reset    Alias for /loadout full",
+       "  /loadout reset    Reset to Pi's defaults: every tool and skill (MCP tools keep their exposure)",
        "  /loadout help     Show this help",
 +      ...(isNixManaged(GLOBAL_LOADOUT_PATH) || isNixManaged(PROFILES_PATH)
 +        ? ["Nix-managed files are read-only. Edit programs.roche-pi.loadout in your Nix configuration."]
@@ -76,8 +77,8 @@
      ].join("\n");
    }
  
-@@ -1233,7 +1256,9 @@
-             description: `${toolModeOf(tool, currentDirectTools(), codemodeTools)} · ${toolExposure(tool)} exposure`,
+@@ -1716,7 +1739,9 @@ export default function loadoutExtension(pi: ExtensionAPI) {
+             description: `${toolModeOf(tool, sets)} · ${toolExposure(tool)} exposure`,
            }));
        }
 -      return [...LOADOUT_SUBCOMMANDS, ...profileItems].filter((item) => item.value.toLowerCase().startsWith(prefix));
@@ -86,46 +87,51 @@
 +        .filter((item) => item.value.toLowerCase().startsWith(prefix));
      },
      handler: async (args, ctx) => {
-       const words = (args ?? "").trim().split(/\s+/).filter(Boolean);
-@@ -1512,7 +1537,7 @@
+       // MCP servers usually connect after session start, so loadout entries for their tools are
+@@ -2032,7 +2057,7 @@ export default function loadoutExtension(pi: ExtensionAPI) {
              label: preset.name,
              description:
                preset.source === "user"
--                ? `${toolsCount}/${allToolNames().length} tools · ${skillsCount}/${allSkillNames().length} skills · updated ${formatRelativeTime(preset.profile?.updatedAt ?? "")} · Space/Enter applies · Ctrl+D deletes`
-+                ? `${toolsCount}/${allToolNames().length} tools · ${skillsCount}/${allSkillNames().length} skills · updated ${formatRelativeTime(preset.profile?.updatedAt ?? "")} · Space/Enter applies · ${isNixManaged(PROFILES_PATH) ? "Nix-managed" : "Ctrl+D deletes"}`
-                 : preset.source === "default"
-                   ? preset.profile
-                     ? `${toolsCount}/${allToolNames().length} tools · ${skillsCount}/${allSkillNames().length} skills · saved global default · Space/Enter applies`
-@@ -1553,15 +1578,21 @@
-           const skillsLabel = pane === "skills" ? theme.fg("accent", theme.bold("[Skills]")) : theme.fg("dim", "Skills");
-           const presetsLabel = pane === "presets" ? theme.fg("accent", theme.bold("[Presets]")) : theme.fg("dim", "Presets");
-           headerText.setText(`${toolsLabel}  ${skillsLabel}  ${presetsLabel}`);
--          searchLabel.setText(theme.fg("dim", pane === "presets" ? "Filter presets, or type a name then Ctrl+P to save:" : "Search (filter by tool, skill, or extension name):"));
-+          searchLabel.setText(theme.fg("dim", pane === "presets"
-+            ? (isNixManaged(PROFILES_PATH) ? "Filter presets (managed by Nix):" : "Filter presets, or type a name then Ctrl+P to save:")
-+            : "Search (filter by tool, skill, or extension name):"));
-           hintText.setText(
+-                ? `${summary} · updated ${formatRelativeTime(preset.profile?.updatedAt ?? "")} · Space/Enter applies · Ctrl+D deletes`
++                ? `${summary} · updated ${formatRelativeTime(preset.profile?.updatedAt ?? "")} · Space/Enter applies · ${isNixManaged(PROFILES_PATH) ? "Nix-managed" : "Ctrl+D deletes"}`
+                 : preset.profile
+                   ? `${summary} · saved global default · Space/Enter applies`
+                   : `No global default saved at ${GLOBAL_LOADOUT_PATH} · Ctrl+S saves one`,
+@@ -2084,7 +2109,7 @@ export default function loadoutExtension(pi: ExtensionAPI) {
+             theme.fg(
+               "dim",
+               pane === "presets"
+-                ? "Filter presets, or type a name then Ctrl+P to save:"
++                ? (isNixManaged(PROFILES_PATH) ? "Filter presets (managed by Nix):" : "Filter presets, or type a name then Ctrl+P to save:")
+                 : pane === "mcp"
+                   ? "Search (filter by MCP server or tool name):"
+                   : "Search (filter by tool, skill, or extension name):",
+@@ -2094,12 +2119,16 @@ export default function loadoutExtension(pi: ExtensionAPI) {
              theme.fg(
                "dim",
                pane === "presets"
 -                ? "Type to filter or name • Tab switch pane • Space/Enter apply • Ctrl+P save • Ctrl+D delete • ? shortcuts • Esc clear/close"
--                : pane === "tools" && hasCodemode
--                  ? "Type to search • Tab switch pane • Space cycle direct/codemode/off • Enter collapse • Ctrl+S save default • ? shortcuts • Esc clear/close"
+-                : pane === "mcp"
+-                  ? "Type to search • Tab switch pane • Space cycle server/tool mode (○ off blocks calls) • Enter expand • Ctrl+S save default • ? shortcuts • Esc clear/close"
+-                  : pane === "tools" && hasCodemode
+-                  ? "Type to search • Tab switch pane • Space cycle direct/codemode/deferred/off • Enter collapse • Ctrl+S save default • ? shortcuts • Esc clear/close"
 -                  : "Type to search • Tab switch pane • Space toggle • Enter collapse • Ctrl+S save default • ? shortcuts • Esc clear/close",
 +                ? (isNixManaged(PROFILES_PATH)
 +                  ? "Type to filter • Tab switch pane • Space/Enter apply • Nix-managed presets • ? shortcuts • Esc clear/close"
 +                  : "Type to filter or name • Tab switch pane • Space/Enter apply • Ctrl+P save • Ctrl+D delete • ? shortcuts • Esc clear/close")
 +                : isNixManaged(GLOBAL_LOADOUT_PATH)
 +                  ? "Type to search • Tab switch pane • Space cycle modes • Enter collapse • Nix-managed default • ? shortcuts • Esc clear/close"
-+                  : pane === "tools" && hasCodemode
-+                    ? "Type to search • Tab switch pane • Space cycle direct/codemode/off • Enter collapse • Ctrl+S save default • ? shortcuts • Esc clear/close"
++                  : pane === "mcp"
++                    ? "Type to search • Tab switch pane • Space cycle server/tool mode (○ off blocks calls) • Enter expand • Ctrl+S save default • ? shortcuts • Esc clear/close"
++                    : pane === "tools" && hasCodemode
++                    ? "Type to search • Tab switch pane • Space cycle direct/codemode/deferred/off • Enter collapse • Ctrl+S save default • ? shortcuts • Esc clear/close"
 +                    : "Type to search • Tab switch pane • Space toggle • Enter collapse • Ctrl+S save default • ? shortcuts • Esc clear/close",
              ),
            );
            cacheNoteText.setText(
-@@ -1833,8 +1864,8 @@
+@@ -2375,8 +2404,8 @@ export default function loadoutExtension(pi: ExtensionAPI) {
              theme.fg("borderAccent", "Global"),
-             `  ${theme.bold("Tab")}      Switch Tools / Skills / Presets`,
+             `  ${theme.bold("Tab")}      Switch ${panes.map((candidate) => PANE_LABELS[candidate]).join(" / ")}`,
              `  ${theme.bold("↑ ↓")}      Navigate`,
 -            `  ${theme.bold("Type")}     Search / filter (Presets: also the new preset name)`,
 -            `  ${theme.bold("Ctrl+S")}   Save current selection as global default`,
@@ -134,7 +140,7 @@
              `  ${theme.bold("Esc")}      Clear search, or close picker`,
              "",
              theme.fg("borderAccent", "Tools / Skills"),
-@@ -1844,8 +1875,10 @@
+@@ -2391,8 +2420,10 @@ export default function loadoutExtension(pi: ExtensionAPI) {
              theme.fg("borderAccent", "Presets"),
              `  ${theme.bold("Space")}    Apply selected preset`,
              `  ${theme.bold("Enter")}    Apply selected preset`,
@@ -147,7 +153,7 @@
            ].join("\n"),
            1,
            0,
-@@ -1876,6 +1909,7 @@
+@@ -2423,6 +2454,7 @@ export default function loadoutExtension(pi: ExtensionAPI) {
              }
  
              if (matchesKey(data, Key.ctrl("p"))) {

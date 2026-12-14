@@ -1,32 +1,18 @@
 --- a/.pi/extensions/superpowers.ts
 +++ b/.pi/extensions/superpowers.ts
-@@ -15,6 +15,7 @@
- 
- export default function superpowersPiExtension(pi: ExtensionAPI) {
- 	let injectBootstrap = true;
-+	let bootstrapSkillWasEnabled = false;
- 
- 	pi.on("resources_discover", async () => ({
- 		skillPaths: [skillsDir],
-@@ -32,7 +33,16 @@
- 		injectBootstrap = false;
- 	});
- 
+@@ -30,7 +30,10 @@
+ 	// Messages returned from a context handler are sent to the provider but never
+ 	// written to session history, so the bootstrap has to be injected into every
+ 	// provider request, on every prompt, for the whole session.
 -	pi.on("context", async (event) => {
 +	pi.on("context", async (event, ctx) => {
 +		// Loadout filters the effective prompt, not the installed skill resources.
-+		const enabled = bootstrapSkillEnabled(ctx.getSystemPrompt(), ctx.cwd);
-+		if (!enabled) {
-+			bootstrapSkillWasEnabled = false;
-+			return;
-+		}
-+		if (!bootstrapSkillWasEnabled) injectBootstrap = true;
-+		bootstrapSkillWasEnabled = true;
++		if (!bootstrapSkillEnabled(ctx.getSystemPrompt(), ctx.cwd)) return;
 +
  		if (!injectBootstrap) return;
  		if (event.messages.some(messageContainsBootstrap)) return;
  
-@@ -56,6 +66,20 @@
+@@ -54,6 +57,20 @@
  	});
  }
  

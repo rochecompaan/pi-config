@@ -25,10 +25,10 @@
     "url": "https://github.com/mattpocock/skills.git"
   },
   "pi-antigravity-bridge": {
-    "hash": "sha256-xPiMvFr25NmTVBkMAwgbVKF6ht1G31NuxXogyRQdYR8=",
-    "npmDepsHash": "sha256-CMRJhowF8PqAdNNQjZU808l4fsLBgSRdG0DwdqAUYk0=",
-    "url": "https://registry.npmjs.org/@estebanforge/pi-antigravity-bridge/-/pi-antigravity-bridge-1.20.1.tgz",
-    "version": "1.20.1"
+    "hash": "sha256-NDRZlM24y6VPdIgbYEz78ntR+BYUXr0xhHcEveKerHM=",
+    "npmDepsHash": "sha256-npg7xuzRl8IJvMWLCU2TKx1N42mtwGwljeAmPq966Z0=",
+    "url": "https://registry.npmjs.org/@estebanforge/pi-antigravity-bridge/-/pi-antigravity-bridge-1.23.2.tgz",
+    "version": "1.23.2"
   },
   "pi-auto-reload": {
     "hash": "sha256-sYXAv6HRx/yzBWkNvwooTwJJGt+OAwttgztVeJrSJ1o=",
@@ -58,9 +58,9 @@
     "version": "0.1.0-634170f"
   },
   "pi-loadout": {
-    "hash": "sha256-PSSDRpDpzdhO5s7a7m0mSQ83dy817bvsZdUnuNt/JGQ=",
-    "url": "https://registry.npmjs.org/pi-loadout/-/pi-loadout-0.0.37.tgz",
-    "version": "0.0.37"
+    "hash": "sha256-WISY46s86D00vSjfeCTkYfLI9eADjZJLefueXWzNofQ=",
+    "url": "https://registry.npmjs.org/pi-loadout/-/pi-loadout-0.0.41.tgz",
+    "version": "0.0.41"
   },
   "pi-subagents": {
     "npmDepsHash": "sha256-qtYTJJ+BN715N9tzLOOPyAM5wymO0jfbVPi0HtRNkZo=",
@@ -70,10 +70,9 @@
     "version": "0.90.0"
   },
   "pi-vim": {
-    "hash": "sha256-KiQYCdC6yr9PTZX2En53Eq4NT5rQ21aR+kGItRO7WbU=",
-    "npmDepsHash": "sha256-9p04YTdl+Ykcjgw8SNCJt6WcTIsniAZzDITXfszQDDM=",
-    "url": "https://registry.npmjs.org/pi-vim/-/pi-vim-0.14.2.tgz",
-    "version": "0.14.2"
+    "hash": "sha256-Ef7KOS40+cYRyEEqUvAYrAGmQE40Hr+7HeddUlXRpnc=",
+    "url": "https://registry.npmjs.org/pi-vim/-/pi-vim-0.16.0.tgz",
+    "version": "0.16.0"
   },
   "pi-voice": {
     "hash": "sha256-jqOponEtrBL5FYiUwDTcibYrIWScR7yPfFQ1hk80avk=",
@@ -93,8 +92,8 @@
     "url": "https://github.com/AminBlg/SimpleEnglish.git"
   },
   "superpowers": {
-    "rev": "v7.0.1",
-    "sha256": "sha256-9+69YEdjdaDu5sWTyAbufSVcZgGD7h6wAq4nUVY2syE=",
+    "rev": "v7.1.0",
+    "sha256": "sha256-uAzQlxQtuWLyT1XQqm/NOSzkT5TXpQgWLH+tUWMiXSM=",
     "url": "https://github.com/obra/superpowers.git"
   }
 }
