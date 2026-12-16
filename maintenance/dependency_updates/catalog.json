@@ -105,6 +105,17 @@
       "hash_field": "hash",
       "package": "pi-loadout"
     },
+    "pi-schedule-prompt": {
+      "channel": "git-stable-tag",
+      "fetcher": "fetchgit",
+      "hash_field": "sha256",
+      "lock": {
+        "kind": "upstream"
+      },
+      "package": "pi-schedule-prompt",
+      "repo": "https://github.com/tintinweb/pi-schedule-prompt.git",
+      "submodules": true
+    },
     "pi-subagents": {
       "channel": "git-stable-tag",
       "fetcher": "fetchgit",
@@ -268,6 +279,17 @@
       ],
       "sources": [
         "pi-loadout"
+      ]
+    },
+    "pi-schedule-prompt": {
+      "builds": [
+        "pi-schedule-prompt"
+      ],
+      "paths": [
+        "nix/dependency-pins.json"
+      ],
+      "sources": [
+        "pi-schedule-prompt"
       ]
     },
     "pi-subagents": {

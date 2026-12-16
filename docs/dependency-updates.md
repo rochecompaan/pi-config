@@ -89,7 +89,7 @@ The runner must reach that origin and trust its TLS certificate.
 
 ## Update units
 
-The inventory defines **16 units** that cover **17 fixed source pins**, plus all flake inputs.
+The inventory defines **18 units** that cover **19 fixed source pins**, plus all flake inputs.
 Coupled sources share a PR.
 The catalog is `maintenance/dependency_updates/catalog.json`.
 The pins are `nix/dependency-pins.json`.
@@ -101,12 +101,14 @@ The pins are `nix/dependency-pins.json`.
 | `context-mode` | Context-mode package |
 | `diff-package` | Shared diff package |
 | `mattpocock-skills` | Matt Pocock skill bundle |
+| `pi-antigravity-bridge` | Antigravity bridge extension and its maintained npm lock |
 | `pi-auto-reload` | Automatic session reload extension |
 | `pi-claude-bridge` | Claude bridge extension |
 | `pi-context-paging` | Context paging extension |
 | `pi-intervals` | Intervals extension |
 | `pi-voice` | Voice extension and its maintained npm lock |
 | `pi-loadout` | Loadout extension |
+| `pi-schedule-prompt` | Scheduled prompt extension |
 | `pi-subagents` | Subagents extension |
 | `pi-vim` | Vim extension |
 | `remote-pi-extension` | Remote Pi extension |

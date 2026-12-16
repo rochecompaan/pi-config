@@ -133,6 +133,27 @@ else
       ];
     };
 
+    # dependency-source: pi-schedule-prompt
+    piSchedulePromptSrc = pkgs.fetchgit {
+      url = "https://github.com/tintinweb/pi-schedule-prompt.git";
+      inherit (pins."pi-schedule-prompt") rev sha256;
+    };
+
+    # Pi loads ./src/index.ts directly, so no build step is needed.
+    piSchedulePrompt = pkgs.buildNpmPackage {
+      pname = "pi-schedule-prompt";
+      inherit (pins."pi-schedule-prompt") version;
+      src = piSchedulePromptSrc;
+
+      inherit (pins."pi-schedule-prompt") npmDepsHash;
+
+      dontNpmBuild = true;
+      npmInstallFlags = [
+        "--omit=dev"
+        "--omit=peer"
+      ];
+    };
+
     # dependency-source: remote-pi-extension
     remotePiExtensionSrc = pkgs.fetchzip {
       inherit (pins."remote-pi-extension") url hash;
@@ -367,6 +388,7 @@ else
       piContextPaging
       piVoice
       piLoadout
+      piSchedulePrompt
       piSubagents
       piVim
       remotePiExtension
@@ -389,6 +411,7 @@ else
       "${mattPocockSkills}"
       "${superpowers}"
       "${piSubagents}/lib/node_modules/pi-subagents"
+      "${piSchedulePrompt}/lib/node_modules/pi-schedule-prompt"
       "${piVim}"
       "${remotePiExtension}/lib/node_modules/remote-pi"
     ];

@@ -20,6 +20,7 @@
         "simple-english-source" = piDeps.simpleEnglishSrc;
         "pi-voice" = piDeps.piVoice;
         "pi-loadout" = piDeps.piLoadout;
+        "pi-schedule-prompt" = piDeps.piSchedulePrompt;
         "pi-subagents" = piDeps.piSubagents;
         "pi-vim" = piDeps.piVim;
       };
