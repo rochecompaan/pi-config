@@ -3,6 +3,7 @@
   "defaultProvider": "claude-bridge",
   "defaultModel": "claude-opus-5-5",
   "defaultThinkingLevel": "medium",
+  "defaultTools": ["+codemode"],
   "contextPaging": {
     "enabled": true,
     "tokenBudget": 200000,
