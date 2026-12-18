@@ -10,9 +10,9 @@
     "version": "1.6.7"
   },
   "context-mode": {
-    "hash": "sha256-OtIn9o/ABrDCpM/3x3pqYJvbQE9XXGuZ/xZ5kGfbNbE=",
-    "url": "https://registry.npmjs.org/context-mode/-/context-mode-2.2.14.tgz",
-    "version": "2.2.14"
+    "hash": "sha256-KX0xX4cNL8L37m35/WQ+lhg1lByh3hrwj7rvXkOk6qk=",
+    "url": "https://registry.npmjs.org/context-mode/-/context-mode-2.2.21.tgz",
+    "version": "2.2.21"
   },
   "diff": {
     "sha256": "sha256-uJi/I8lVlGB1duJd3UAT8dUe0OhiqvBzKBWDDIeztY8=",
