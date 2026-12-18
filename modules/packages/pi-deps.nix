@@ -18,6 +18,7 @@
         "remote-pi-extension" = piDeps.remotePiExtension;
         "superpowers-source" = piDeps.superpowersSrc;
         "simple-english-source" = piDeps.simpleEnglishSrc;
+        "patchmill-source" = piDeps.patchmillSrc;
         "pi-voice" = piDeps.piVoice;
         "pi-loadout" = piDeps.piLoadout;
         "pi-schedule-prompt" = piDeps.piSchedulePrompt;

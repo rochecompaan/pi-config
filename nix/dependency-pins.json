@@ -24,6 +24,11 @@
     "sha256": "sha256-s94/7q35fb6EYrElqOZpOhc2SgxzG1WYgCCIiya75yM=",
     "url": "https://github.com/mattpocock/skills.git"
   },
+  "patchmill": {
+    "rev": "4129d1cc7ddc2709e8406fc9facdbddc8ba682d8",
+    "sha256": "sha256-r556QIG5Gt7ezaX7pkcs94+IXQEIyQNW1a7k0AVxLDg=",
+    "url": "https://github.com/rochecompaan/patchmill.git"
+  },
   "pi-antigravity-bridge": {
     "hash": "sha256-NDRZlM24y6VPdIgbYEz78ntR+BYUXr0xhHcEveKerHM=",
     "npmDepsHash": "sha256-npg7xuzRl8IJvMWLCU2TKx1N42mtwGwljeAmPq966Z0=",

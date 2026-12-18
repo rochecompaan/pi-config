@@ -33,6 +33,13 @@
       "repo": "https://github.com/mattpocock/skills.git",
       "submodules": true
     },
+    "patchmill": {
+      "channel": "git-default-head",
+      "fetcher": "fetchgit",
+      "hash_field": "sha256",
+      "repo": "https://github.com/rochecompaan/patchmill.git",
+      "submodules": true
+    },
     "pi-antigravity-bridge": {
       "channel": "npm-latest",
       "fetcher": "fetchzip",
@@ -312,6 +319,17 @@
       ],
       "sources": [
         "pi-vim"
+      ]
+    },
+    "patchmill": {
+      "builds": [
+        "patchmill-source"
+      ],
+      "paths": [
+        "nix/dependency-pins.json"
+      ],
+      "sources": [
+        "patchmill"
       ]
     },
     "pi-antigravity-bridge": {

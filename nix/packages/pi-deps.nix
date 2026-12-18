@@ -217,6 +217,12 @@ else
       '';
     };
 
+    # dependency-source: patchmill
+    patchmillSrc = pkgs.fetchgit {
+      url = "https://github.com/rochecompaan/patchmill.git";
+      inherit (pins.patchmill) rev sha256;
+    };
+
     # dependency-source: simple-english
     simpleEnglishSrc = pkgs.fetchgit {
       url = "https://github.com/AminBlg/SimpleEnglish.git";
@@ -390,6 +396,7 @@ else
       piLoadout
       piSchedulePrompt
       piSubagents
+      patchmillSrc
       piVim
       remotePiExtension
       simpleEnglishSrc

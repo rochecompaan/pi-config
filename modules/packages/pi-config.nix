@@ -109,6 +109,7 @@
 
         chmod u+w "$out/extensions" "$out/skills"
         ln -s ${piDeps.simpleEnglishSrc}/skills/simple-english "$out/skills/simple-english"
+        ln -s ${piDeps.patchmillSrc}/.patchmill/skills/pr-review-loop "$out/skills/pr-review-loop"
 
         chmod u+w "$out/themes"
         cp ${stylixJson} "$out/themes/stylix.json"
