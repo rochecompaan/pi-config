@@ -94,8 +94,8 @@
     "version": "0.7.0"
   },
   "simple-english": {
-    "rev": "v2.1.2",
-    "sha256": "sha256-/2IZGQg5RaXsbB2a+anFlD6lLFIOuBzJxXCZVDNhW8I=",
+    "rev": "v3.0.1",
+    "sha256": "sha256-q1bVvi5BnqLcgqCZJMdYUkSrI2bC6rCGGugjb0Pop+8=",
     "url": "https://github.com/AminBlg/SimpleEnglish.git"
   },
   "superpowers": {
