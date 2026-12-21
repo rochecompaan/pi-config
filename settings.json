@@ -50,6 +50,7 @@
     }
   },
   "theme": "stylix",
+  "transport": "sse",
   "tuiMode": "fullscreen",
   "outputPad": 0
 }
