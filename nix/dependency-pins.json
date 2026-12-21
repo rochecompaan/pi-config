@@ -36,9 +36,9 @@
     "version": "1.23.2"
   },
   "pi-auto-reload": {
-    "hash": "sha256-sYXAv6HRx/yzBWkNvwooTwJJGt+OAwttgztVeJrSJ1o=",
-    "url": "https://registry.npmjs.org/pi-auto-reload/-/pi-auto-reload-0.2.2.tgz",
-    "version": "0.2.2"
+    "hash": "sha256-dmzeDpkUXuVakfSIfNXPvHDZlHnEOHMLeOv4oQgJHX8=",
+    "url": "https://registry.npmjs.org/pi-auto-reload/-/pi-auto-reload-0.2.3.tgz",
+    "version": "0.2.3"
   },
   "pi-claude-bridge": {
     "hash": "sha256-ZY61+iqRqnVupqcVRwoQdtI4MK71FYFmbpf2JDxSKdY=",
