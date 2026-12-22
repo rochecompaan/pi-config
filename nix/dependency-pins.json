@@ -25,8 +25,8 @@
     "url": "https://github.com/mattpocock/skills.git"
   },
   "patchmill": {
-    "rev": "4129d1cc7ddc2709e8406fc9facdbddc8ba682d8",
-    "sha256": "sha256-r556QIG5Gt7ezaX7pkcs94+IXQEIyQNW1a7k0AVxLDg=",
+    "rev": "6785230b41d3e4b29632a539e0eb5e419e893932",
+    "sha256": "sha256-Edkt4xdXo7SfMW8ZtiVY5f4wItDE3WyKtomDpgP1VwY=",
     "url": "https://github.com/rochecompaan/patchmill.git"
   },
   "pi-antigravity-bridge": {
