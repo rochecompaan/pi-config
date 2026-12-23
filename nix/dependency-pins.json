@@ -41,10 +41,10 @@
     "version": "0.2.3"
   },
   "pi-claude-bridge": {
-    "hash": "sha256-ZY61+iqRqnVupqcVRwoQdtI4MK71FYFmbpf2JDxSKdY=",
-    "npmDepsHash": "sha256-vqTE8aUs0KSMIPpJTLPHb3no/+9uifD+Qshr28D6RrE=",
-    "rev": "09272e2d0f1f7394dec1228f1418cbb1721d5ca4",
-    "version": "0.13.2-unstable-2026-12-09"
+    "hash": "sha256-YApZGZhyrk3KciaXIlUHOINyz0E+0XcSIUXqyQJTOoQ=",
+    "npmDepsHash": "sha256-744bkTATnfqT9K7nDT0xW4WWjrHSPw+5lxPHiKsg6B0=",
+    "rev": "v0.13.4",
+    "version": "0.13.4"
   },
   "pi-codegraph": {
     "hash": "sha256-N0u1qLNG9101uDwJY7yIjcSH0XKGBSKwv89RvXULdLA=",
